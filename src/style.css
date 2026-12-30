@@ -1489,8 +1489,6 @@ dialog.show {
 .header,
 .studiohead {
   background: linear-gradient(120deg, #ffffffe0, #fafaffb8);
-  -webkit-backdrop-filter: var(--frost);
-  backdrop-filter: var(--frost);
   box-shadow:
     inset 0 -1px #fff,
     0 2px 18px #2a205009;
@@ -1598,9 +1596,18 @@ dialog.show {
   border: 1px solid #fff;
 }
 .composer {
+  z-index: 2;
+}
+/* Keep the filter on a sibling layer so the menu can blur the artwork behind its parent. */
+:is(.header, .studiohead, .composer)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
   -webkit-backdrop-filter: var(--frost);
   backdrop-filter: var(--frost);
-  z-index: 2;
 }
 .composer:focus-within {
   border-color: #fff;
@@ -1779,6 +1786,9 @@ dialog::backdrop {
   }
 }
 @media (prefers-reduced-transparency: reduce) {
+  :is(.header, .studiohead, .composer)::before {
+    content: none;
+  }
   .glass,
   .header,
   .studiohead,

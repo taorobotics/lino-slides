@@ -106,6 +106,25 @@ class WebTests(AiImportCases, unittest.TestCase):
                     self.click("layout:bullets")
                     expect(p.locator(".field .glass")).to_be_hidden()
 
+    def test_glass_menu_and_opaque_fallback(self):
+        p = self.page
+        p.locator(".locale summary").click()
+        menu = p.locator(".locale .glass")
+        # A filter on a parent would prevent the menu from blurring the background.
+        self.assertTrue(menu.evaluate("el => getComputedStyle(el).backdropFilter.includes('blur')"))
+        self.assertEqual(p.locator(".header").evaluate("el => getComputedStyle(el).backdropFilter"), "none")
+        p.keyboard.press("Escape")
+        expect(p.locator(".locale summary")).to_be_focused()
+        session = p.context.new_cdp_session(p)
+        session.send("Emulation.setEmulatedMedia", {
+            "features": [{"name": "prefers-reduced-transparency", "value": "reduce"}]
+        })
+        p.locator(".engine summary").click()
+        opaque = p.locator(".engine .glass")
+        expect(opaque).to_be_visible()
+        self.assertEqual(opaque.evaluate("el => getComputedStyle(el).backdropFilter"), "none")
+        self.assertEqual(opaque.evaluate("el => getComputedStyle(el).backgroundImage"), "none")
+
     def test_skill_prompt_and_package(self):
         p = self.page
         p.context.grant_permissions(["clipboard-read", "clipboard-write"])
