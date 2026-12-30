@@ -5,6 +5,7 @@ const index = Object.keys(langs).indexOf(lang)
 export const pick = (...a) => a[index] || a[0]
 document.documentElement.lang = lang
 const table = `templates|示例|範例|Examples|作例
+Language|切换语言|切換語言|Language|言語を変更
 site|开源工具箱|開源工具箱|Toolbox|ツール集
 open|打开项目|開啟專案|Open project|開く
 studio|进入工作台|進入工作區|Open studio|編集画面
@@ -27,8 +28,12 @@ report|季度复盘|季度回顧|Quarterly review|四半期報告
 reportTitle|本季度的产品进展|本季產品進度|Product highlights|今期の進捗
 slide|页|頁|slides|枚
 sponsor|赞助商|贊助商|Sponsors|スポンサー
-topup|AI 会员代充|AI 會員代充|AI memberships|AI メンバーシップ
-api|API 中转站|API 中繼站|API gateway|API 中継
+shop|AI 会员代充|AI 會員代儲|AI Memberships|AI サブスク代行
+apiPitch|用一个接口调用 GPT、Claude、Gemini 等模型。|透過單一介面呼叫 GPT、Claude、Gemini 等模型。|Use GPT, Claude and Gemini through one API.|ひとつの API から GPT、Claude、Gemini を利用できます。
+shopPitch|开通或续费 ChatGPT、Claude、Gemini 会员。|開通或續訂 ChatGPT、Claude、Gemini 會員。|Start or renew a ChatGPT, Claude or Gemini subscription.|ChatGPT、Claude、Gemini の新規契約や更新をサポート。
+apiCTA|查看接入方式|查看串接方式|Explore the API|接続方法を見る
+shopCTA|查看会员套餐|查看會員方案|View plans|プランを見る
+api|AI API 中转站|AI API 中轉站|AI API Gateway|AI API ゲートウェイ
 install|安装 Skill|安裝 Skill|Install Skill|Skill を導入
 copy|复制提示词|複製提示詞|Copy prompt|コピー
 copied|已复制|已複製|Copied|コピーしました
@@ -44,6 +49,8 @@ play|放映|放映|Present|再生
 export|导出|匯出|Export|出力
 add|新增一页|新增一頁|Add slide|ページ追加
 remove|删除|刪除|Delete|削除
+prev|上一页|上一頁|Previous slide|前のページ
+next|下一页|下一頁|Next slide|次のページ
 moveup|上移|上移|Move up|上へ
 movedown|下移|下移|Move down|下へ
 duplicate|复制此页|複製此頁|Duplicate|複製
@@ -86,6 +93,7 @@ badChart|请填 1–6 组名称和数字|請填 1–6 組名稱和數字|Enter 1
 badTable|2–6 行，2–6 列，每行列数一致|2–6 行，2–6 欄，各行欄數一致|2–6 rows and columns, equal width|2–6 行、各行 2–6 列
 badQuiz|输入 2–4 行不同选项|輸入 2–4 行不同選項|Add 2–4 distinct answers|異なる選択肢を 2–4 行入力
 badCompare|至少填写两行|至少填寫兩行|Enter at least two lines|2 行以上入力
+aiPrivacy|使用你指定的 AI 接口|使用你指定的 AI 介面|Uses your AI endpoint|指定の AI 接続先を使用
 privacy|浏览器本地处理 · 无需登录|瀏覽器本機處理 · 無需登入|Local formatting · No sign-in|ローカル整形 · ログイン不要
 apiInfo|点击生成会把输入发到你指定的接口。密钥仅在当前页面内存中使用。|按產生會將輸入傳至指定的介面。金鑰只留在此頁記憶體。|Generate sends input to this endpoint. The key stays in page memory.|生成時に入力を指定先へ送信します。キーはメモリのみで保持。
 model|模型名称|模型名稱|Model name|モデル名

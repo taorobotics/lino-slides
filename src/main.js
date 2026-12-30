@@ -1,4 +1,7 @@
+import { frameFonts, styleFrame } from './frame-fonts.js'
 import './style.css'
+import './partners.css'
+import { watchStrip } from './viewport.js'
 import { langs, t, pick, lang } from './i18n'
 import { examples, sample } from './samples'
 import {
@@ -18,7 +21,15 @@ import {
   createElement,
   Play,
   Globe,
-  FolderOpen,
+  PanelTop,
+  List,
+  ListOrdered,
+  Columns2,
+  Image as ImageIcon,
+  ChartColumn,
+  Table2,
+  CircleHelp,
+  Triangle,
   FileUp,
   ChevronDown,
   Check,
@@ -35,11 +46,9 @@ import {
   Download,
   ImagePlus,
   PanelsTopLeft,
-  Layers,
   NotebookPen,
   X,
   Sparkles,
-  CodeXml,
   ShieldCheck,
   ChevronLeft,
   ChevronRight,
@@ -121,7 +130,19 @@ const locale = dropdown(
     .join(''),
   'locale',
 )
-const sponsor = `<div class="sponsors"><span>${t('sponsor')} · LinoRoute</span>${link('https://linoroute.com/', icon(CodeXml, 16) + t('api'))}${link('https://shop.linoroute.com/', icon(Layers, 16) + t('topup'))}</div>`
+function partner(id, url) {
+  return `<a class="offer ${id}" href="${url}" target="_blank" rel="sponsored noopener noreferrer">
+    <div class="pitch">
+      <span class="lockup"><img src="./partners/${id}-logo.svg" width="22" height="22" alt="">LinoRoute</span>
+      <h3>${t(id)}</h3><p>${t(id + 'Pitch')}</p><span class="visit">${t(id + 'CTA')}</span>
+    </div>
+    <img class="pitch-art" src="./partners/${id}.svg" loading="lazy" alt="">
+  </a>`
+}
+const sponsors = `<aside class="partners" id="sponsors" aria-labelledby="partners-title">
+   <h2 id="partners-title">${t('sponsor')}</h2>
+   <div class="offers">${partner('api', 'https://linoroute.com/')}${partner('shop', 'https://shop.linoroute.com/')}</div>
+ </aside>`
 function openSkill() {
   const install =
     pick(
@@ -150,22 +171,25 @@ function openSkill() {
   )
 }
 function home() {
-  document.title = 'Lino Slides · ' + t('head') + t('headline')
+  watchStrip(null)
+  const gap = lang === 'en' ? ' ' : ''
+  document.title = 'Lino Slides · ' + t('head') + gap + t('headline')
   document.body.className = ''
-  app.innerHTML = `<header class="header"><div class="shell topbar">${logo}<nav><a href="#examples">${t('templates')}</a>${btn('skill', 'AI Skill', SquareTerminal)}${link('https://quizwink.com/?lang=' + lang, t('site'))}</nav><div class="right">${locale}${link(gh, '<img width="23" height="23" alt="GitHub" src="./github.svg">', 'git')}${btn('resume', deck ? t('resume') : t('studio'), PanelsTopLeft, 'dark')}</div></div></header>
+  app.innerHTML = `<header class="header"><div class="shell topbar">${logo}<nav><a href="#examples">${t('templates')}</a>${btn('skill', 'AI Skill', SquareTerminal)}<a href="#sponsors">${t('sponsor')}</a>${link('https://quizwink.com/?lang=' + lang, t('site'))}</nav><div class="right">${locale}${link(gh, '<img width="23" height="23" alt="GitHub" src="./github.svg">', 'git')}${btn('resume', deck ? t('resume') : t('studio'), PanelsTopLeft, 'dark')}</div></div></header>
   <main><section class="mast"><div class="shell hero"><div class="editorStart">
-  <h1>${t('head')}<br><span>${t('headline')}<svg viewBox="0 0 320 18" preserveAspectRatio="none"><path d="M4 15Q123 -3 306 8Q213 8 174 16" stroke="#a996ff" fill="none" stroke-linecap="round" stroke-width="5"/></svg></span></h1>
+  <h1>${t('head')}${gap}<br><span>${t('headline')}<svg viewBox="0 0 320 18" preserveAspectRatio="none"><path d="M4 15Q123 -3 306 8Q213 8 174 16" stroke="#a996ff" fill="none" stroke-linecap="round" stroke-width="5"/></svg></span></h1>
   <p class="lead">${t('lead')}</p>
   <div class="composer"><textarea maxlength="120000" spellcheck="false" id="raw" aria-label="Markdown" placeholder="${t(engine === 'ai' ? 'aiPlaceholder' : 'placeholder')}">${esc(input)}</textarea><div class="row">
-  ${dropdown('local', `<span id="engine">${icon(engine === 'ai' ? Sparkles : FileText, 16)}${t(engine)}</span>`, ['local', 'ai'].map((k) => btn('engine:' + k, t(k), k === 'local' ? FileText : Sparkles, '', 'aria-pressed="' + (engine === k) + '"')).join(''), 'engine')}
+  ${dropdown(engine, `<span id="engine">${icon(engine === 'ai' ? Sparkles : FileText, 16)}${t(engine)}</span>`, ['local', 'ai'].map((k) => btn('engine:' + k, t(k), k === 'local' ? FileText : Sparkles, '', 'aria-pressed="' + (engine === k) + '"')).join(''), 'engine')}
   ${btn('import', t('import'), FileUp, 'plain', 'title="Markdown · TXT · DOCX · JSON"')}
   ${btn('create', t('generate'), Sparkles, 'primary go')}</div></div>
-  <div class="subline">${btn('skill', t('install'), SquareTerminal)}<span>${icon(ShieldCheck, 15)}${t('privacy')}</span></div></div>
+  <div class="subline">${btn('skill', t('install'), SquareTerminal)}<span>${icon(ShieldCheck, 15)}${t(engine === 'ai' ? 'aiPrivacy' : 'privacy')}</span></div></div>
   <div class="showroom"><button data-do="demo:0" class="stack" title="${t('try')}"><span class="face"><span class="kicker"><i></i>${t('sky')}</span><strong>${t('optics')}</strong><small>01　/　0${sample(0).slides.length}</small></span></button>
   <div class="showbar">${btn('demo:0', t('try'), Play, 'try')}<i></i>${t('sky')}　·　${sample(0).slides.length} ${t('slide')}</div></div>
   </div></section>
-  <section class="shell below" id="examples"><div class="sectionbar"><h2>${t('example')}</h2>${sponsor}</div>
+  <section class="shell below" id="examples"><div class="sectionbar"><h2>${t('example')}</h2></div>
   <div class="cards">${examples.map(({ i, title, label }) => `<button data-do="demo:${i}" class="sample"><div class="tile tile${i}"><span>${title}</span>${i === 1 ? '<div class="tileart pen">' + icon(Clipboard, 78) + '</div>' : i === 2 ? '<div class="tileart bars"><u></u><u></u><u></u><u></u></div>' : ''}</div><div class="detail"><strong>${label}</strong><small>${sample(i).slides.length} ${t('slide')}</small></div></button>`).join('')}</div>
+  ${sponsors}
   <footer>${link('https://quizwink.com/', 'Quizwink')} · Lino Slides　 ${link(gh, 'GitHub')} ${btn('skill', t('install'), SquareTerminal)}</footer></section></main>`
   $('#raw').oninput = (e) => (input = e.target.value)
 }
@@ -223,19 +247,34 @@ function step(before, after) {
 function thumb(p, i) {
   return `<button data-do="select:${i}" class="thumb ${i === selected ? 'active' : ''}"><small>${String(i + 1).padStart(2, '0')}</small><span><b>${esc(p.title || t('new'))}</b><em>${t(p.layout)} ${p.locked ? icon(Lock, 13) : ''}</em></span></button>`
 }
+const layoutIcons = {
+  cover: PanelTop,
+  bullets: List,
+  steps: ListOrdered,
+  compare: Columns2,
+  image: ImageIcon,
+  chart: ChartColumn,
+  table: Table2,
+  quiz: CircleHelp,
+  optics: Triangle,
+}
 function options(list, key, name) {
   return dropdown(
     name,
     `<span>${t(key)}</span>`,
     list
-      .map((k) =>
-        btn(name + ':' + k, t(k), k === key ? Check : null, '', 'aria-pressed="' + (key === k) + '"'),
-      )
+      .map((k) => {
+        const mark = name === 'theme' ? `<i class="swatch ${k}"></i>` : icon(layoutIcons[k], 17)
+        const label = `${mark}<span>${t(k)}</span>${k === key ? icon(Check, 16) : ''}`
+        return btn(name + ':' + k, label, null, '', 'aria-pressed="' + (key === k) + '"')
+      })
       .join(''),
     'select',
   )
 }
 function studio() {
+  const strip = $('.thumbs')
+  const lastStrip = strip && { left: strip.scrollLeft, top: strip.scrollTop }
   clearTimeout(renderTimer)
   editGroup = ''
   const p = page(),
@@ -263,7 +302,7 @@ function studio() {
    'downloads',
  )}</header>
  <div class="studio"><aside class="rail"><div class="railtools">${btn('add', t('add'), Plus, 'soft', 'id="add"')}</div><div class="thumbs">${deck.slides.map(thumb).join('')}</div></aside>
- <section class="work"><div class="toolbar">${options(themes, deck.theme, 'theme')}<div class="pager">${tool('prev', 'moveup', ChevronLeft)} ${selected + 1} / ${deck.slides.length} ${tool('next', 'movedown', ChevronRight)}</div>${tool('lock', p.locked ? 'unlock' : 'lock', p.locked ? Lock : LockOpen)}</div>
+ <section class="work"><div class="toolbar">${options(themes, deck.theme, 'theme')}<div class="pager">${tool('prev', 'prev', ChevronLeft)} ${selected + 1} / ${deck.slides.length} ${tool('next', 'next', ChevronRight)}</div>${tool('lock', p.locked ? 'unlock' : 'lock', p.locked ? Lock : LockOpen)}</div>
  <div class="canvas"><iframe sandbox="allow-scripts" id="frame" title="${esc(t('play'))}"></iframe></div>
  <div class="status" id="warning"></div>
  <div class="notebox"><span>${icon(NotebookPen, 16)}${t('notes')}</span><textarea id="notes" rows="3" maxlength="12000" ${locked} placeholder="${t('notesHelp')}">${esc(p.notes)}</textarea></div></section>
@@ -273,12 +312,17 @@ function studio() {
  <label>${t('body')}<textarea id="body" maxlength="5000" rows="8">${esc(p.body)}</textarea></label>
  <div class="tip">${t(['chart', 'quiz', 'table'].includes(p.layout) ? p.layout + 'Help' : 'bodyHelp')}</div>
  ${btn('photo', t('pic'), ImagePlus, 'soft')}${btn('rewrite', t('rewrite'), Sparkles, 'secondary')}</fieldset></aside></div>`
-  $('.thumb.active').scrollIntoView({ block: 'nearest', inline: 'nearest' })
+  watchStrip($('.thumbs'), lastStrip)
+  $('[data-do="prev"]').disabled = selected === 0
+  $('[data-do="next"]').disabled = selected === deck.slides.length - 1
+  $('.thumb.active').setAttribute('aria-current', 'page')
   for (const field of ['projectTitle', 'title', 'body', 'notes']) {
     $('#' + field).oninput = (e) => {
       remember(field)
-      if (field === 'projectTitle') deck.title = e.target.value
-      else {
+      if (field === 'projectTitle') {
+        deck.title = e.target.value
+        document.title = deck.title + ' · Lino Slides'
+      } else {
         p[field] = e.target.value
         $('.thumb.active b').textContent = p.title || t('new')
       }
@@ -292,16 +336,22 @@ function studio() {
   }
   preview()
 }
-function preview() {
-  if (!$('#frame')) return
+async function preview() {
+  const frame = $('#frame')
+  if (!frame) return
   const alert = issues(deck).find((x) => x.i === selected)
   $('#warning').textContent = alert ? t(alert.key) : ''
   const p = page()
-  $('#frame').srcdoc = makeHtml(
-    alert?.error
-      ? { ...deck, slides: deck.slides.map((x) => (x === p ? { ...p, layout: 'bullets' } : x)) }
-      : deck,
-    { preview: true, index: selected, lang },
+  const css = await frameFonts()
+  if (!frame.isConnected) return
+  frame.srcdoc = styleFrame(
+    makeHtml(
+      alert?.error
+        ? { ...deck, slides: deck.slides.map((x) => (x === p ? { ...p, layout: 'bullets' } : x)) }
+        : deck,
+      { preview: true, index: selected, lang },
+    ),
+    css,
   )
 }
 
@@ -370,7 +420,8 @@ async function pngPage() {
   frame.title = 'PNG'
   frame.tabIndex = -1
   // This isolated frame runs only our bundled renderer, with all source values escaped.
-  frame.srcdoc = makeHtml(deck, { lang, index: selected, preview: true })
+  const css = await frameFonts()
+  frame.srcdoc = styleFrame(makeHtml(deck, { lang, index: selected, preview: true }), css)
   const ready = new Promise((r) => (frame.onload = r))
   document.body.append(frame)
   try {
@@ -383,7 +434,8 @@ async function pngPage() {
       width: 1600,
       height: 900,
       pixelRatio: 1.2,
-      skipFonts: true,
+      fontEmbedCSS: css,
+      skipFonts: !css,
       filter: (n) => n.tagName !== 'SCRIPT',
     })
     download(await (await fetch(uri)).blob(), '-' + (selected + 1) + '.png')
@@ -419,7 +471,9 @@ async function output(kind) {
     'show',
   )
   const view = $('#show')
-  view.srcdoc = makeHtml(cleanDeck, { lang, index: selected }).replace(
+  const css = await frameFonts()
+  if (!view.isConnected) return
+  view.srcdoc = styleFrame(makeHtml(cleanDeck, { lang, index: selected }), css).replace(
     '</body>',
     `<script>addEventListener('keydown',e=>{if(e.key==='Escape')parent.postMessage('close-lino','*')});${kind === 'pdf' ? "addEventListener('load',()=>setTimeout(()=>print(),350))" : ''}</script></body>`,
   )

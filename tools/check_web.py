@@ -80,10 +80,45 @@ class WebTests(AiImportCases, unittest.TestCase):
                 self.assertLessEqual(box["x"] + box["width"], p.viewport_size["width"] + 1, selector)
                 self.assertTrue(el.evaluate("e => e.scrollWidth <= e.clientWidth + 1"), selector)
 
+    def test_quizwink_typography_and_sponsors(self):
+        p = self.page
+        p.locator('nav a[href="#sponsors"]').click()
+        offers = p.locator("#sponsors .offer")
+        expect(offers).to_have_count(2)
+        for i, href in enumerate(("https://linoroute.com/", "https://shop.linoroute.com/")):
+            offer = offers.nth(i)
+            expect(offer).to_have_attribute("href", href)
+            expect(offer.locator("p")).to_contain_text("Gemini")
+            expect(offer.locator("img")).to_have_count(2)
+            offer.evaluate("el => Promise.all(Array.from(el.querySelectorAll('img'), img => img.decode()))")
+        boxes = [card.bounding_box() for card in offers.all()]
+        self.assertAlmostEqual(boxes[0]["width"], boxes[1]["width"], delta=1)
+        self.assertAlmostEqual(boxes[0]["y"], boxes[1]["y"], delta=1)
+        self.click("skill")
+        family = p.evaluate("getComputedStyle(document.body).fontFamily")
+        self.assertIn("Manrope", family)
+        self.assertIn("Noto Sans SC", family)
+        for selector in ("#raw", "#installation"):
+            expect(p.locator(selector)).to_have_css("font-family", family)
+        p.keyboard.press("Escape")
+        self.click("demo:0")
+        for frame in ("#frame", "#show"):
+            if frame == "#show":
+                self.click("play")
+            title = p.frame_locator(frame).locator(".page.active h1")
+            expect(title).to_have_text("光的折射")
+            expect(title).to_have_css("font-family", family)
+            loaded = title.evaluate("""async el => {
+                const fonts = el.ownerDocument.fonts
+                await fonts.ready
+                return [...fonts].filter(x => x.status === 'loaded').map(x => x.family)
+            }""")
+            self.assertCountEqual(loaded, ["Manrope", "Noto Sans SC"])
+
     def test_responsive_menus(self):
         p = self.page
         for language in ("zh-CN", "en", "zh-Hant", "ja"):
-            for width in (320, 390, 768, 1024, 1440):
+            for width in (320, 390, 768, 901, 1024, 1440):
                 with self.subTest(lang=language, width=width):
                     p.evaluate("localStorage.clear()")
                     p.set_viewport_size({"width": width, "height": 880})
@@ -105,6 +140,68 @@ class WebTests(AiImportCases, unittest.TestCase):
                     self.check_layout()
                     self.click("layout:bullets")
                     expect(p.locator(".field .glass")).to_be_hidden()
+
+    def test_long_deck_navigation_and_resize(self):
+        p = self.page
+        p.set_viewport_size({"width": 1366, "height": 768})
+        p.fill("#raw", "# Deck\nIntro\n" + "".join(f"## Slide {i}\nBody\n" for i in range(2, 19)))
+        self.click("create")
+        expect(p.locator(".thumb")).to_have_count(18)
+        for _ in range(17):
+            self.click("next")
+        expect(p.locator(".thumb.active")).to_have_attribute("data-do", "select:17")
+        expect(p.locator(".studiohead")).to_be_in_viewport(ratio=1)
+        self.assertEqual(p.evaluate("window.scrollY"), 0)
+        self.assertGreater(p.locator(".thumbs").evaluate("el => el.scrollTop"), 0)
+        self.assertEqual(p.evaluate("document.documentElement.scrollHeight"), 768)
+        for width, height in ((390, 844), (768, 1024), (1024, 690)):
+            p.set_viewport_size({"width": width, "height": height})
+            p.wait_for_function("""() => {
+                const item = document.querySelector('.thumb.active').getBoundingClientRect()
+                const list = document.querySelector('.thumbs').getBoundingClientRect()
+                const add = document.querySelector('.railtools').getBoundingClientRect()
+                return item.top >= list.top - 1 && item.bottom <= list.bottom + 1 &&
+                       item.left >= (innerWidth <= 900 ? add.right : list.left) - 1 && item.right <= list.right + 1
+            }""")
+        expect(p.locator('[data-do="next"]')).to_be_disabled()
+        expect(p.locator('[data-do="prev"]')).to_have_attribute("aria-label", "上一页")
+
+    def test_popup_placement_and_mobile_edit_position(self):
+        p = self.page
+        self.click("demo:0")
+        self.click("select:3")
+        for width, height in ((375, 667), (390, 844), (768, 1024), (901, 460), (1440, 900)):
+            with self.subTest(width=width):
+                p.set_viewport_size({"width": width, "height": height})
+                p.evaluate("window.scrollTo(0,0)")
+                p.locator(".field summary").click()
+                menu = p.locator(".field .glass")
+                expect(menu).to_be_in_viewport(ratio=0.99)
+                expect(menu.locator('[aria-pressed="true"]')).to_be_in_viewport(ratio=0.95)
+                labels = menu.locator("button span").evaluate_all(
+                    "els => els.map(el => el.getBoundingClientRect().left)")
+                self.assertEqual(len(labels), 9)
+                self.assertLess(max(labels) - min(labels), 1)
+                p.keyboard.press("Escape")
+        p.set_viewport_size({"width": 390, "height": 844})
+        p.evaluate("window.scrollTo(0,300)")
+        before = p.evaluate("window.scrollY")
+        p.locator(".field summary").click()
+        self.click("layout:steps")
+        expect(p.locator(".field summary")).to_contain_text("步骤")
+        self.assertAlmostEqual(p.evaluate("window.scrollY"), before, delta=2)
+
+    def test_english_heading_and_landscape_engine(self):
+        p = self.page
+        p.set_viewport_size({"width": 844, "height": 390})
+        p.goto(self.url + "?lang=en", wait_until="networkidle")
+        expect(p.locator("h1")).to_have_text("From notes to slides.")
+        self.assertIn("From notes to slides.", p.title())
+        p.locator(".engine summary").click()
+        expect(p.locator(".engine .glass")).to_be_in_viewport(ratio=0.99)
+        self.click("engine:ai")
+        expect(p.locator(".engine summary")).to_contain_text("AI writer")
+        expect(p.locator(".subline")).not_to_contain_text("Local formatting")
 
     def test_glass_menu_and_opaque_fallback(self):
         p = self.page

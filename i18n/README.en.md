@@ -10,7 +10,12 @@
 
 **Lino Slides** turns one script into two versions of a presentation. Send your team a PowerPoint deck with editable text and charts. Take a single HTML file to class and let students change the angle of a light ray, switch materials and answer a quiz, even without an internet connection.
 
-<p align="center"><strong>Sponsors</strong>　<a href="https://linoroute.com/">LinoRoute API Gateway</a>　·　<a href="https://shop.linoroute.com/">LinoRoute AI Memberships</a></p>
+<h3 align="center"><img src="../assets/sponsors/rule-left.svg" width="58" alt="">&ensp;Sponsors&ensp;<img src="../assets/sponsors/rule-right.svg" width="58" alt=""></h3>
+
+<p align="center">
+  <a href="https://linoroute.com/"><img src="../assets/sponsors/en/linoroute-api.svg" width="49%" alt="LinoRoute · AI API Gateway · Explore the API"></a>
+  <a href="https://shop.linoroute.com/"><img src="../assets/sponsors/en/linoroute-shop.svg" width="49%" alt="LinoRoute · AI Memberships · View plans"></a>
+</p>
 
 ### Contents
 

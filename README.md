@@ -10,7 +10,12 @@
 
 **Lino Slides** 能把一份讲稿做成两种演示。把 PPTX 发给同事，他们可以在 PowerPoint 里继续改字、调图表。把 HTML 带进教室，断网也能调节入射角、切换介质、现场答题。
 
-<p align="center"><strong>赞助商</strong>　<a href="https://linoroute.com/">LinoRoute API 中转站</a>　·　<a href="https://shop.linoroute.com/">LinoRoute AI 会员代充</a></p>
+<h3 align="center"><img src="assets/sponsors/rule-left.svg" width="58" alt="">&ensp;赞助商&ensp;<img src="assets/sponsors/rule-right.svg" width="58" alt=""></h3>
+
+<p align="center">
+  <a href="https://linoroute.com/"><img src="assets/sponsors/zh/linoroute-api.svg" width="49%" alt="LinoRoute · AI API 中转站，查看接入方式"></a>
+  <a href="https://shop.linoroute.com/"><img src="assets/sponsors/zh/linoroute-shop.svg" width="49%" alt="LinoRoute · AI 会员代充，查看会员套餐"></a>
+</p>
 
 ### 目录
 

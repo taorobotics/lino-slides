@@ -5,27 +5,27 @@
   font-display: swap;
 }
 @font-face {
-  font-family: Noto;
-  src: url(/fonts/noto-sc.woff2);
+  font-family: 'Noto Sans SC';
+  src: url(/fonts/noto-sc.woff2?v=2);
   font-weight: 100 900;
   font-display: swap;
 }
 @font-face {
-  font-family: NotoTC;
-  src: url(/fonts/noto-tc.woff2);
+  font-family: 'Noto Sans TC';
+  src: url(/fonts/noto-tc.woff2?v=2);
   font-weight: 100 900;
   font-display: swap;
 }
 @font-face {
-  font-family: NotoJP;
-  src: url(/fonts/noto-jp.woff2);
+  font-family: 'Noto Sans JP';
+  src: url(/fonts/noto-jp.woff2?v=2);
   font-weight: 100 900;
   font-display: swap;
 }
 :root {
-  --cn: Noto;
-  --ink: #191930;
-  --sub: #666681;
+  --cn: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei';
+  --ink: #102747;
+  --sub: #526886;
   --purple: #5945da;
   --pale: #f1efff;
   --line: #e2e1ef;
@@ -33,10 +33,10 @@
   color-scheme: light;
 }
 :root[lang='zh-Hant'] {
-  --cn: NotoTC;
+  --cn: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei';
 }
 :root[lang='ja'] {
-  --cn: NotoJP;
+  --cn: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic UI', 'Meiryo';
 }
 * {
   box-sizing: border-box;
@@ -45,10 +45,10 @@ body {
   margin: 0;
   color: var(--ink);
   font:
-    500 15px/1.6 Manrope,
+    450 16px/1.55 Manrope,
     var(--cn),
-    'Microsoft YaHei',
     sans-serif;
+  font-synthesis: none;
   -webkit-font-smoothing: antialiased;
 }
 button,
@@ -116,7 +116,7 @@ textarea {
   border-radius: 10px;
   width: 100%;
   padding: 10px 12px;
-  background: #fdfdff;
+  background: #fcfdff;
   font-size: 14px;
   font-weight: 500;
   outline: none;
@@ -158,7 +158,6 @@ nav,
 .row,
 .sectionbar,
 .subline,
-.sponsors,
 footer,
 .studiohead,
 .toolbar,
@@ -172,7 +171,7 @@ footer,
 .topbar {
   height: 78px;
   gap: clamp(24px, 4.2vw, 72px);
-  font-size: 14px;
+  font-size: 15px;
 }
 .brand {
   font:
@@ -180,11 +179,11 @@ footer,
     sans-serif;
   letter-spacing: -1.25px;
   gap: 9px;
-  color: #15162e;
+  color: var(--ink);
 }
 nav {
-  gap: 32px;
-  color: #46465e;
+  gap: clamp(16px, 2.1vw, 30px);
+  color: #3b5472;
   font-weight: 650;
 }
 .right {
@@ -249,8 +248,9 @@ nav {
 .glass {
   position: absolute;
   min-width: 152px;
-  max-height: min(52vh, 430px);
+  max-height: min(430px, var(--available, 52dvh));
   overflow: auto;
+  overscroll-behavior: contain;
   right: 0;
   top: calc(100% + 8px);
   padding: 6px;
@@ -258,6 +258,13 @@ nav {
   border-radius: 16px;
   z-index: 12;
   animation: pop 0.16s ease-out;
+}
+.dropdown[open] {
+  z-index: 4;
+}
+.opens-up .glass {
+  top: auto;
+  bottom: calc(100% + 8px);
 }
 .glass button,
 .glass a {
@@ -301,9 +308,9 @@ nav {
   gap: 3%;
 }
 h1 {
-  font-weight: 850;
+  font-weight: 820;
   font-size: clamp(45px, 4.3vw, 67px);
-  letter-spacing: 0.005em;
+  letter-spacing: 0.025em;
   line-height: 1.22;
 }
 h1 span {
@@ -320,9 +327,11 @@ h1 svg {
   animation: draw 1.15s 0.2s both;
 }
 .lead {
-  font-size: clamp(15px, 1.17vw, 18px);
+  font-size: clamp(16px, 1.28vw, 19px);
+  font-weight: 500;
+  line-height: 1.65;
   margin: 24px 0 27px;
-  color: #545470;
+  color: #425d7e;
 }
 .composer {
   border-radius: 21px;
@@ -504,23 +513,6 @@ h1 svg {
   font-size: 25px;
   font-weight: 780;
 }
-.sponsors {
-  flex-wrap: wrap;
-  gap: 21px;
-  font-size: 14px;
-  font-weight: 650;
-}
-.sponsors span {
-  color: #777797;
-  font-weight: 500;
-  font-size: 13px;
-}
-.sponsors a {
-  color: #5542b1;
-}
-.sponsors a:hover {
-  text-decoration: underline;
-}
 .cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -529,6 +521,17 @@ h1 svg {
 }
 .sample {
   display: block;
+  padding: 5px;
+  border: 1px solid #d7e6f5;
+  border-radius: 21px;
+  background: white;
+  box-shadow:
+    0 5px 13px #233f6710,
+    0 1px 3px #233f6709;
+  transition:
+    transform 0.23s ease,
+    border-color 0.23s ease,
+    box-shadow 0.23s ease;
   min-width: 0;
   text-align: left;
 }
@@ -546,14 +549,15 @@ h1 svg {
 .tile span {
   font-size: 7.3cqw;
   font-weight: 800;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.005em;
   margin-left: 7%;
   max-width: 50%;
   white-space: normal;
   line-height: 1.3;
 }
-.sample:hover .tile {
-  transform: translateY(-5px);
+.sample:hover {
+  border-color: #b7c2f6;
+  transform: translateY(-3px);
   box-shadow: var(--shadow);
 }
 .tile {
@@ -615,7 +619,7 @@ h1 svg {
   box-shadow: 4px 3px #e0a948;
 }
 .detail {
-  padding: 13px 4px;
+  padding: 14px 12px 10px;
 }
 .detail strong {
   font-size: 17px;
@@ -692,6 +696,7 @@ footer button {
   background: transparent;
 }
 .studiohead input:not(:focus) {
+  text-overflow: ellipsis;
   border-color: transparent;
 }
 #state {
@@ -704,7 +709,7 @@ footer button {
   width: 34px;
   height: 34px;
   flex-shrink: 0;
-  color: #5f6079;
+  color: #435c76;
 }
 .icon:hover:enabled {
   background: #f0effc;
@@ -715,7 +720,12 @@ footer button {
 .studio {
   display: grid;
   grid-template-columns: clamp(180px, 17vw, 266px) minmax(0, 1fr) clamp(285px, 22vw, 360px);
+  grid-template-rows: minmax(0, 1fr);
   height: calc(100dvh - 69px);
+}
+.studio > *,
+.thumbs {
+  min-height: 0;
 }
 .rail,
 .inspector {
@@ -775,7 +785,7 @@ footer button {
 .thumb em {
   font-size: 12px;
   font-style: normal;
-  color: #74748e;
+  color: #536b86;
   display: flex;
   align-items: center;
   gap: 5px;
@@ -831,8 +841,27 @@ footer button {
   width: max(145px, 100%);
 }
 .select .glass button {
-  flex-direction: row-reverse;
-  justify-content: space-between;
+  gap: 10px;
+  font-weight: 550;
+}
+.select .glass button span {
+  margin-right: auto;
+}
+.select .glass button[aria-pressed='true'] {
+  font-weight: 700;
+}
+.swatch {
+  width: 15px;
+  height: 15px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #514f7429;
+}
+.swatch.iris {
+  background: #6547dd;
+}
+.swatch.ocean {
+  background: #173854;
 }
 .canvas {
   width: min(100%, calc((100dvh - 330px) * 16 / 9));
@@ -1009,7 +1038,8 @@ dialog p {
   font-size: 14px;
   padding: 14px 16px;
   margin: 14px 0;
-  line-height: 1.85;
+  line-height: 1.8;
+  font-weight: 470;
 }
 .footlinks {
   border-top: 1px solid var(--line);
@@ -1038,11 +1068,14 @@ dialog.show {
     width: 93%;
   }
   .topbar {
-    gap: 26px;
-  }
-  nav,
-  .right {
     gap: 18px;
+    font-size: 14px;
+  }
+  .topbar .brand {
+    font-size: 22px;
+  }
+  nav {
+    gap: 13px;
   }
   .hero {
     grid-template-columns: 51% 45%;
@@ -1127,13 +1160,6 @@ dialog.show {
   .topbar {
     height: 67px;
   }
-  .sponsors {
-    gap: 12px;
-    font-size: 12px;
-  }
-  .sponsors span {
-    font-size: 12px;
-  }
   .sectionbar {
     align-items: flex-start;
     flex-wrap: wrap;
@@ -1143,6 +1169,10 @@ dialog.show {
   }
   .tile {
     border-radius: 12px;
+  }
+  .detail {
+    padding: 11px 6px 8px;
+    gap: 4px;
   }
   .detail strong {
     font-size: 14px;
@@ -1241,9 +1271,6 @@ dialog.show {
   }
   .tools .icon {
     width: 36px;
-  }
-  .field .glass {
-    max-height: 240px;
   }
 }
 @media (max-width: 620px) {
@@ -1355,20 +1382,6 @@ dialog.show {
   .sectionbar h2 {
     font-size: 21px;
   }
-  .sponsors {
-    gap: 9px;
-    flex-wrap: wrap;
-  }
-  .sponsors a {
-    gap: 4px;
-  }
-  .sponsors span {
-    font-size: 0;
-  }
-  .sponsors span:after {
-    content: 'LinoRoute';
-    font-size: 12px;
-  }
   .cards {
     grid-template-columns: 1fr;
     gap: 18px;
@@ -1378,7 +1391,7 @@ dialog.show {
     border-radius: 15px;
   }
   .detail {
-    padding-bottom: 0;
+    padding: 13px 10px 9px;
   }
   .detail strong {
     font-size: 16px;
@@ -1446,6 +1459,15 @@ dialog.show {
   }
 }
 @media (max-width: 368px) {
+  .studiohead .soft {
+    width: 34px;
+    padding: 0;
+    font-size: 0;
+    gap: 0;
+  }
+  .studiohead .soft svg {
+    display: block;
+  }
   .right,
   .topbar {
     gap: 8px;
@@ -1667,6 +1689,15 @@ dialog::backdrop {
   background: #fff9;
   border-color: #ffffffbd;
   box-shadow: var(--rim);
+}
+body:not(.working) {
+  background: #f5faff;
+}
+:lang(en) h1 {
+  letter-spacing: -0.04em;
+}
+:lang(en) .tile span {
+  letter-spacing: -0.02em;
 }
 .working #app {
   background: linear-gradient(120deg, #f0f0ff, #e9e8fa 57%, #f1edf9);

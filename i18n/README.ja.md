@@ -10,7 +10,12 @@
 
 **Lino Slides** では、ひとつの原稿から 2 種類のスライドを作成できます。同僚と原稿を練るときは、PowerPoint で文字やグラフを修正できる PPTX が便利です。授業には HTML を持っていきましょう。ネットにつながらない教室でも光の入射角を変えたり、クイズに答えたりできます。
 
-<p align="center"><strong>スポンサー</strong>　<a href="https://linoroute.com/">LinoRoute API ゲートウェイ</a>　·　<a href="https://shop.linoroute.com/">LinoRoute AI サブスク代行</a></p>
+<h3 align="center"><img src="../assets/sponsors/rule-left.svg" width="58" alt="">&ensp;スポンサー&ensp;<img src="../assets/sponsors/rule-right.svg" width="58" alt=""></h3>
+
+<p align="center">
+  <a href="https://linoroute.com/"><img src="../assets/sponsors/ja/linoroute-api.svg" width="49%" alt="LinoRoute · AI API ゲートウェイの接続方法"></a>
+  <a href="https://shop.linoroute.com/"><img src="../assets/sponsors/ja/linoroute-shop.svg" width="49%" alt="LinoRoute · AI サブスク代行のプラン"></a>
+</p>
 
 ### 目次
 
