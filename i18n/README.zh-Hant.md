@@ -107,6 +107,13 @@ npm test
 npm run build
 ```
 
+瀏覽器測試會啟動暫時的本機網站，在 Chrome 檢查匯入、編輯、四語選單、離線播放及匯出。AI 請求只會送到本機模擬介面。請先安裝 Python 3.10 以上版本並完成建置。
+
+```sh
+python -m pip install playwright==1.63.0
+python tools/check_web.py
+```
+
 <a name="license"></a>
 
 ## 05　授權與致謝

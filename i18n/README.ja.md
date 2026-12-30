@@ -109,6 +109,13 @@ npm test
 npm run build
 ```
 
+ビルド後に Python 3.10 以降とインストール済みの Chrome でブラウザテストを実行できます。一時的なローカルサーバーでインポート、編集、4 言語のメニュー、オフライン再生、エクスポートを確認します。AI の呼び出しにはローカルのモックを使います。
+
+```sh
+python -m pip install playwright==1.63.0
+python tools/check_web.py
+```
+
 <a name="license"></a>
 
 ## 05　ライセンスとクレジット

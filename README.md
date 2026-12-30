@@ -107,6 +107,13 @@ npm test
 npm run build
 ```
 
+浏览器测试会启动临时本地站点，使用已安装的 Chrome 检查导入、编辑、四语菜单、离线放映和导出。AI 请求只发往本地模拟接口。运行前请安装 Python 3.10 或更高版本，并先执行上方构建命令。
+
+```sh
+python -m pip install playwright==1.63.0
+python tools/check_web.py
+```
+
 <a name="license"></a>
 
 ## 05　许可与致谢

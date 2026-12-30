@@ -1,10 +1,10 @@
-export const langs={'zh-CN':'简体中文','zh-Hant':'繁體中文',en:'English',ja:'日本語'}
-const param=new URL(location.href).searchParams.get('lang')
-export const lang=Object.hasOwn(langs,param)?param:'zh-CN'
-const index=Object.keys(langs).indexOf(lang)
-export const pick=(...a)=>a[index]||a[0]
-document.documentElement.lang=lang
-const table=`templates|示例|範例|Examples|作例
+export const langs = { 'zh-CN': '简体中文', 'zh-Hant': '繁體中文', en: 'English', ja: '日本語' }
+const param = new URL(location.href).searchParams.get('lang')
+export const lang = Object.hasOwn(langs, param) ? param : 'zh-CN'
+const index = Object.keys(langs).indexOf(lang)
+export const pick = (...a) => a[index] || a[0]
+document.documentElement.lang = lang
+const table = `templates|示例|範例|Examples|作例
 site|开源工具箱|開源工具箱|Toolbox|ツール集
 open|打开项目|開啟專案|Open project|開く
 studio|进入工作台|進入工作區|Open studio|編集画面
@@ -94,5 +94,10 @@ rewrite|AI 重写本页|AI 重寫本頁|Rewrite with AI|AI で書き換え
 close|关闭|關閉|Close|閉じる
 reset|替换当前草稿？请先下载要保留的项目。|取代目前草稿？請先下載要保留的專案。|Replace current draft? Save a project copy first.|編集中の原稿を置き換えますか？必要なら先に保存してください。
 download|下载 Skill|下載 Skill|Download Skill|Skill を保存`
-const map=Object.fromEntries(table.split('\n').map(row=>{let [k,...e]=row.split('|');return [k,pick(...e)]}))
-export const t=k=>map[k]||k
+const map = Object.fromEntries(
+  table.split('\n').map((row) => {
+    let [k, ...e] = row.split('|')
+    return [k, pick(...e)]
+  }),
+)
+export const t = (k) => map[k] || k

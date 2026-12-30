@@ -109,6 +109,13 @@ npm test
 npm run build
 ```
 
+After building the site, run the browser tests with Python 3.10+ and an installed copy of Chrome. The tests start a temporary local server and cover import, editing, menus in four languages, offline presentations and export. All AI calls use a local mock.
+
+```sh
+python -m pip install playwright==1.63.0
+python tools/check_web.py
+```
+
 <a name="license"></a>
 
 ## 05　License and credits
