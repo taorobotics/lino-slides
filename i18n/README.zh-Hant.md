@@ -1,0 +1,114 @@
+<p align="center">
+  <a href="https://slides.quizwink.com/?lang=zh-Hant"><img src="../assets/cover.svg" width="1200" alt="Lino Slides · 可編輯的 PPTX 與離線互動網頁"></a>
+</p>
+
+<p align="center"><a href="../README.md">简体中文</a> · <strong>繁體中文</strong> · <a href="../i18n/README.en.md">English</a> · <a href="../i18n/README.ja.md">日本語</a></p>
+
+<p align="center">
+  <a href="https://slides.quizwink.com/?lang=zh-Hant"><strong>線上製作</strong></a>　·　<a href="https://slides.quizwink.com/?lang=zh-Hant#skill">安裝 Skill</a>　·　<a href="https://quizwink.com/?lang=zh-Hant">開源工具箱</a>
+</p>
+
+**Lino Slides** 能把同一份講稿做成兩種簡報。將 PPTX 交給同事，他們可以在 PowerPoint 裡繼續修改文字和圖表。帶著 HTML 進教室，即使沒有網路也能調整入射角、切換介質、現場答題。
+
+<p align="center"><strong>贊助商</strong>　<a href="https://linoroute.com/">LinoRoute API 中繼站</a>　·　<a href="https://shop.linoroute.com/">LinoRoute AI 會員代充</a></p>
+
+### 目錄
+
+[**01　製作第一份簡報**](#start)<br>
+[**02　選擇匯出格式**](#export)<br>
+[**03　交給 AI 助手製作**](#skill)<br>
+[**04　本機開發**](#develop)<br>
+[**05　授權與致謝**](#license)
+
+<a name="start"></a>
+
+## 01　製作第一份簡報
+
+開啟[首頁](https://slides.quizwink.com/?lang=zh-Hant)，選擇「本機排版」，貼上下方大綱，按「產生簡報」。無須登入或提供 API 金鑰。也可以直接匯入 Markdown、TXT、DOCX 段落或 Lino Slides 專案 JSON。匯入 DOCX 時只讀取文字並辨識部分標題樣式。
+
+[![Lino Slides 首頁，可貼上講稿、匯入檔案或開啟範例](../assets/home.png)](https://slides.quizwink.com/?lang=zh-Hant)
+
+用 `#` 寫封面，`##` 新增一頁，`>` 寫演講備註。試試這三頁教材。
+
+```markdown
+# 光的折射
+為什麼水裡的筷子看起來彎了？
+
+## [optics] 把水換成玻璃，會發生什麼事？
+將入射角固定在 45°，比較兩種介質中的折射角。
+> 先請學生猜，再切換介質。
+
+## [quiz] 光從空氣斜射入水，哪個角比較小？
+折射角
+入射角
+兩個角一樣大
+```
+
+按「放映」，在第二頁拖曳滑桿，再切換水和玻璃。選擇題的正確選項寫在第一行，放映時會調整順序。也可以試試[完整教案](../skills/lino-slides/examples/light.md)和[附圖表的季度回顧](../skills/lino-slides/examples/report.md)。
+
+回到編輯器，試試切換主題、將重點換成步驟，或上傳 PNG、JPEG 圖片。選取圖文頁就能替換圖片，定稿的頁面可以鎖定。
+
+![Lino Slides 編輯器，左側選頁，中央預覽和寫備註，右側修改版面和內文](../assets/editor.png)
+
+<a name="export"></a>
+
+## 02　選擇匯出格式
+
+| 使用情境 | 匯出格式 | 內容 |
+| --- | --- | --- |
+| 與同事改稿 | PPTX | 可編輯的文字、原生長條圖和演講備註。折射圖為靜態。 |
+| 現場簡報 | 含備註 HTML | 單一檔案可離線放映，支援互動實驗與選擇題回饋。 |
+| 發給學生 | 學生版 PPTX 或 HTML | 移除演講備註和答案標記。發送前請確認內文沒有透露答案。 |
+| 列印或分享單頁 | PDF 或 PNG | 在列印對話框儲存 PDF，或將目前這一頁匯出為 PNG。 |
+| 繼續撰稿 | Markdown | 保留標題、重點及備註，圖片請隨專案 JSON 儲存。 |
+
+**保留一份專案 JSON。** 檔案內含圖片、頁面鎖定狀態、備註和答案，方便日後修改。請勿將專案檔當作學生版發送。目前無法匯入既有 PPTX，在 PowerPoint 中的變更也不會同步回專案。
+
+**視需要使用 AI。** 若想從主題起稿或改寫單頁，請填入支援瀏覽器跨來源請求的 Chat Completions 完整網址、模型名稱與所需金鑰。送出後，瀏覽器會將相關內容傳給你指定的服務。
+
+<a name="skill"></a>
+
+## 03　交給 AI 助手製作
+
+將下面兩段提示詞依序傳給能安裝 Skill、存取 GitHub 並執行 Node.js 的 AI 助手。助手負責撰稿，本機程式負責排版與匯出，無須另外設定模型金鑰。[查看 Skill 說明](../skills/lino-slides/SKILL.md)。
+
+### 安裝提示詞
+
+```text
+請為目前的 AI 助手安裝 lino-slides Skill。
+https://github.com/taorobotics/lino-slides/tree/main/skills/lino-slides
+保留既有修改，按 SKILL.md 設定相依套件，用內建範例產生 PPTX 和互動網頁，驗證後告訴我結果。
+```
+
+### 試用提示詞
+
+```text
+用 Lino Slides 為八年級學生製作 5 分鐘的「光的折射」簡報。
+從一杯水裡的筷子講起，加入可切換水和玻璃的實驗，最後出一道選擇題。
+逐頁寫講稿，檢查版面，交付可編輯的 PPTX、離線互動 HTML 和專案 JSON。
+```
+
+<a name="develop"></a>
+
+## 04　本機開發
+
+在儲存庫根目錄執行以下指令。使用 Node.js 22.12 以上版本和 npm。網頁和 Skill 各自鎖定套件版本。
+
+```sh
+npm ci
+npm ci --prefix skills/lino-slides
+npm run dev
+```
+
+開啟終端機顯示的本機網址。另開終端機執行測試和正式建置，靜態檔案會寫入 `dist/`。
+
+```sh
+npm test
+npm run build
+```
+
+<a name="license"></a>
+
+## 05　授權與致謝
+
+原創程式碼和插畫採用 [MIT 授權條款](../LICENSE)。字型採用 SIL OFL 1.1，詳見 [Manrope](../public/fonts/OFL-Manrope.txt) 和 [Noto Sans](../public/fonts/OFL-NotoSansSC.txt)。PowerPoint 匯出功能使用 [PptxGenJS](https://github.com/gitbrent/PptxGenJS)，介面圖示來自 [Lucide](https://lucide.dev/)。

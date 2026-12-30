@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lino Slides"
+  short_description: "从文章、讲稿或教案制作可编辑 PPTX 和离线互动网页"
+  default_prompt: "请使用 $lino-slides 把这份材料做成一套演示稿，附逐页讲稿，交付 PPTX、互动网页和项目文件。"

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+<defs>
+<linearGradient id="night" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#190e57"/><stop offset=".54" stop-color="#37209b"/><stop offset="1" stop-color="#8859ff"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#ada8ff" stop-opacity=".8"/><stop offset=".6" stop-color="#6041f4" stop-opacity=".2"/><stop offset="1" stop-color="#5230ef" stop-opacity="0"/></radialGradient>
+<linearGradient id="floor" x2="0" y2="1"><stop stop-color="#acafff" stop-opacity=".6"/><stop offset="1" stop-color="#11014b" stop-opacity="0"/></linearGradient>
+<linearGradient id="face" x1="0" y1="0" x2="1" y2=".78"><stop stop-color="#d5faff"/><stop offset=".3" stop-color="#909fff" stop-opacity=".48"/><stop offset=".53" stop-color="#5947fa" stop-opacity=".22"/><stop offset=".91" stop-color="#c6deff" stop-opacity=".81"/><stop offset="1" stop-color="white"/></linearGradient>
+<linearGradient id="side"><stop stop-color="#7762d7"/><stop offset=".18" stop-color="#d0ffff"/><stop offset=".52" stop-color="#af96ff" stop-opacity=".6"/><stop offset=".81" stop-color="#6556f9"/><stop offset="1" stop-color="#eaaaff"/></linearGradient>
+<linearGradient id="b" x1="0" y1="0" x2=".9" y2="0"><stop stop-color="#e3c1ff"/><stop offset="1" stop-color="#92dcff"/></linearGradient>
+<filter id="blur"><feGaussianBlur stdDeviation="12"/></filter>
+<filter id="a"><feGaussianBlur stdDeviation="3"/></filter>
+<pattern id="points" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="white" opacity=".21"/></pattern>
+<path id="star" d="M0-10Q0 0 10 0Q0 0 0 10Q0 0-10 0Q0 0 0-10Z" fill="white" stroke="white"/>
+</defs>
+<rect width="800" height="450" fill="url(#night)"/>
+<ellipse cx="572" cy="254" rx="390" ry="305" fill="url(#halo)"/>
+<path fill="url(#points)" d="M347 0h453v450H347z"/>
+<g stroke="#d6c9ff" stroke-opacity=".32"><ellipse cx="549" cy="234" rx="296" ry="117" transform="rotate(-38 549 234)" stroke-dasharray="4 9"/><ellipse cx="549" cy="234" rx="343" ry="148" transform="rotate(-36 549 234)"/></g>
+<path d="M332 365 554 328 692 321 492 450 190 450Z" fill="url(#floor)" opacity=".52"/>
+<ellipse fill="#8867ff" cx="515" cy="368" rx="178" ry="22" filter="url(#blur)"/>
+<g stroke-linejoin="round">
+<path d="M386 369 516 100 668 343Z" fill="#4325ab" stroke="#8383f8" stroke-width="3"/>
+<path d="M516 100 561 80 709 307 668 343Z" fill="url(#side)" stroke="#daa9ff" stroke-width="2"/>
+<path d="M516 100 561 80 438 330 386 369Z" fill="url(#face)" stroke="#bcf2ff" stroke-width="2"/>
+<path d="M386 369 438 330 709 307 668 343Z" fill="url(#side)" stroke="#ebedff"/>
+<g class="spectrum"><path d="M456 224 828 25V48Z" fill="#ff8694"/><path d="M456 224 828 48V72Z" fill="#ffb057"/><path d="M456 224 828 72V99Z" fill="#ffe876"/><path d="M456 224 828 99V126Z" fill="#73ffc1"/><path d="M456 224 828 126V153Z" fill="#7df4ff"/><path d="M456 224 828 153V184Z" fill="#769cff"/><path d="M456 224 828 184V217Z" fill="#d891ff"/></g>
+<path d="M456 224 818 15V230Z" fill="#e2ceff" filter="url(#blur)" opacity=".3"/>
+<path d="M386 369 516 100 668 343Z" fill="url(#face)" stroke="url(#b)" stroke-width="4"/>
+<path d="M394 363 516 110 659 338Z" stroke="#e4e7ff" stroke-opacity=".78"/>
+<path d="M418 343 513 146 475 305Z" fill="#bbf0ff" opacity=".18"/>
+<path d="M0 417 455 224" stroke="#93b5ff" filter="url(#blur)" stroke-width="17"/>
+<path d="M0 417 455 224" stroke="#ffd7fa" filter="url(#a)" stroke-width="8"/>
+<path d="M0 417 455 224" stroke="white" stroke-width="3.5"/>
+<circle cx="455" cy="224" r="17" fill="white" opacity=".85" filter="url(#a)"/>
+<use href="#star" transform="translate(456 224) scale(3.4)"/>
+<use href="#star" transform="translate(382 365) scale(1.25)"/><use href="#star" transform="translate(561 80) scale(1.6)"/>
+<use href="#star" transform="translate(711 306)"/><use href="#star" transform="translate(339 90) scale(.7)"/><use href="#star" transform="translate(628 385) scale(.64)"/>
+</g>
+<style>@media(prefers-reduced-motion:no-preference){.spectrum{animation:shine 5s ease-in-out infinite;transform-origin:456px 224px}@keyframes shine{50%{transform:scaleY(.87);opacity:.8}}}</style>
+</svg>

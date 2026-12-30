@@ -1,0 +1,116 @@
+<p align="center">
+  <a href="https://slides.quizwink.com/?lang=ja"><img src="../assets/cover.svg" width="1200" alt="Lino Slides · 編集できる PowerPoint とオフラインで使えるスライド"></a>
+</p>
+
+<p align="center"><a href="../README.md">简体中文</a> · <a href="../i18n/README.zh-Hant.md">繁體中文</a> · <a href="../i18n/README.en.md">English</a> · <strong>日本語</strong></p>
+
+<p align="center">
+  <a href="https://slides.quizwink.com/?lang=ja"><strong>スライドを作る</strong></a>　·　<a href="https://slides.quizwink.com/?lang=ja#skill">Skill を導入</a>　·　<a href="https://quizwink.com/?lang=ja">ツール集</a>
+</p>
+
+**Lino Slides** では、ひとつの原稿から 2 種類のスライドを作成できます。同僚と原稿を練るときは、PowerPoint で文字やグラフを修正できる PPTX が便利です。授業には HTML を持っていきましょう。ネットにつながらない教室でも光の入射角を変えたり、クイズに答えたりできます。
+
+<p align="center"><strong>スポンサー</strong>　<a href="https://linoroute.com/">LinoRoute API ゲートウェイ</a>　·　<a href="https://shop.linoroute.com/">LinoRoute AI サブスク代行</a></p>
+
+### 目次
+
+[**01　最初のスライドを作る**](#start)<br>
+[**02　用途に合わせて書き出す**](#export)<br>
+[**03　AI アシスタントに作成を頼む**](#skill)<br>
+[**04　ローカル開発**](#develop)<br>
+[**05　ライセンスとクレジット**](#license)
+
+<a name="start"></a>
+
+## 01　最初のスライドを作る
+
+[トップページ](https://slides.quizwink.com/?lang=ja)で「自動整形」を選び、下の原稿を貼り付けて「作成」を押します。ログインも API キーも不要です。Markdown、テキスト、DOCX、Lino Slides のプロジェクト JSON も読み込めます。DOCX からは段落のテキストを抽出し、一部の見出しスタイルを認識します。
+
+[![原稿の入力欄、ファイルの読み込み、作例を備えた Lino Slides のトップページ](../assets/home.png)](https://slides.quizwink.com/?lang=ja)
+
+`#` は表紙、`##` は新しいスライド、`>` は発表者ノートです。まずは次の 3 枚の教材を試してみましょう。
+
+```markdown
+# 光の屈折
+水に入れたストローが曲がって見えるのはなぜ？
+
+## [optics] 水をガラスに変えると？
+入射角を 45° に固定し、屈折角を比べよう。
+> 切り替える前に、生徒に結果を予想してもらう。
+
+## [quiz] 光が空気から水に入射角 45° で入るとき、小さいのはどちら？
+屈折角
+入射角
+どちらも同じ
+```
+
+「再生」を押し、2 枚目でスライダーを動かして、水とガラスを切り替えます。クイズの正解は原稿の最初の選択肢に書きます。表示時に選択肢の順序が変わります。中国語の作例として、[授業案](../skills/lino-slides/examples/light.md)と[グラフ付きの四半期報告](../skills/lino-slides/examples/report.md)もあります。
+
+編集画面でテーマを変えたり、箇条書きを手順に変えたりしてみましょう。PNG と JPEG の追加や差し替えができ、完成したページはロックできます。
+
+![左側でページを選び、中央にプレビューとノート、右側にレイアウトと本文を表示する編集画面](../assets/editor.png)
+
+<a name="export"></a>
+
+## 02　用途に合わせて書き出す
+
+| 目的 | 形式 | 内容 |
+| --- | --- | --- |
+| 同僚と修正する | PPTX | 編集可能なテキスト、棒グラフ、発表者ノート。屈折の図は静止画です。 |
+| 教室で使う | ノート付き HTML | ひとつのファイルでオフライン再生。実験の操作とクイズの正誤判定に対応します。 |
+| 生徒に配る | 生徒用 PPTX または HTML | 発表者ノートと正解の印を除きます。配布前に本文に答えが残っていないか確認してください。 |
+| 印刷や画像の共有 | PDF または PNG | 印刷ダイアログから PDF を保存するか、現在のページを PNG として書き出します。 |
+| 原稿を推敲する | Markdown | タイトル、本文、ノートを保存します。画像はプロジェクト JSON に保存してください。 |
+
+**プロジェクト JSON も保存してください。** 画像、ページのロック状態、ノート、クイズの正解を含むため、再編集用に手元に保管します。既存の PPTX は読み込めません。PowerPoint での変更はプロジェクトに反映されません。
+
+**AI の利用は任意です。** テーマから原稿を作ったり、1 枚だけ書き換えたりする場合は、ブラウザからのクロスオリジンリクエストを許可する Chat Completions の完全な URL とモデル名、必要に応じてキーを入力します。送信するとブラウザから指定したサービスに原稿などが送られます。
+
+<a name="skill"></a>
+
+## 03　AI アシスタントに作成を頼む
+
+Skill を導入でき、GitHub にアクセスして Node.js を実行できる AI アシスタントに、以下のプロンプトを順番に送ります。原稿はアシスタントが作成し、ファイルはローカルで生成します。別途モデルの API キーを用意する必要はありません。[Skill の仕様](../skills/lino-slides/SKILL.md)
+
+### 導入用プロンプト
+
+```text
+この AI アシスタントに lino-slides Skill を導入してください。
+https://github.com/taorobotics/lino-slides/tree/main/skills/lino-slides
+既存の変更を保ち、SKILL.md に従って依存関係を設定してください。
+付属の作例から PPTX とインタラクティブな HTML を生成し、ファイルを検証して結果を教えてください。
+```
+
+### お試しプロンプト
+
+```text
+Lino Slides で中学生向けに「光の屈折」を 5 分で説明する教材を作ってください。
+水に入れたストローの話から始め、水とガラスを切り替える実験を入れ、最後に選択問題を 1 問出します。
+各ページに発表者ノートを書き、レイアウトを確認してください。
+編集可能な PPTX、オフラインで操作できる HTML、プロジェクト JSON を納品してください。
+```
+
+<a name="develop"></a>
+
+## 04　ローカル開発
+
+Node.js 22.12 以降と npm を使用します。サイトと Skill にはそれぞれロックファイルがあります。リポジトリのルートで実行してください。
+
+```sh
+npm ci
+npm ci --prefix skills/lino-slides
+npm run dev
+```
+
+ターミナルに表示されたローカル URL を開きます。別のターミナルでテストと本番ビルドを実行すると、静的ファイルが `dist/` に出力されます。
+
+```sh
+npm test
+npm run build
+```
+
+<a name="license"></a>
+
+## 05　ライセンスとクレジット
+
+独自のコードとイラストには [MIT ライセンス](../LICENSE) が適用されます。[Manrope](../public/fonts/OFL-Manrope.txt) と [Noto Sans](../public/fonts/OFL-NotoSansSC.txt) は SIL OFL 1.1 に基づきます。PowerPoint の出力には [PptxGenJS](https://github.com/gitbrent/PptxGenJS)、画面のアイコンには [Lucide](https://lucide.dev/) を使用しています。
