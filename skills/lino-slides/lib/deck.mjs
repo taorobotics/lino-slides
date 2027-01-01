@@ -1,6 +1,40 @@
 // This is the only document boundary shared by the browser, CLI and agent.
 export const layouts = ['cover','bullets','steps','compare','image','chart','table','quiz','optics']
-export const themes = ['iris','ocean']
+// Color tokens shared by the HTML and PowerPoint renderers, never from a project file.
+export const artThemes = {
+  garnet: {
+    bg:'FFF8F0', paper:'FFFFFF', ink:'49101B', accent:'AF1227', sub:'793442',
+    tint:'FFE6D9', line:'EED2C9', secondary:'EA9528', onAccent:'FFFFFF',
+    water:'F9D6BB', ray:'901326', glow:'FFD994', coverInk:'FFF8EB', coverAccent:'FFDC88',
+  },
+  steel: {
+    bg:'F5F8FC', paper:'FFFFFF', ink:'11263E', accent:'165FC4', sub:'405677',
+    tint:'E3ECFA', line:'C6D6EB', secondary:'70AACD', onAccent:'FFFFFF',
+    water:'D2EDFF', ray:'164596', glow:'83E8FF',
+  },
+  jade: {
+    bg:'032E32', paper:'0A3C41', ink:'F5FFF8', accent:'64F0BA', sub:'BDE6DA',
+    tint:'114B4D', line:'336863', secondary:'FFCF6B', onAccent:'042A30',
+    water:'154A56', ray:'70FFE7', glow:'FFF5BA',
+  },
+  midnight: {
+    bg:'17123F', paper:'241D58', ink:'FFFFFF', accent:'BBA8FF', sub:'D1CFF3',
+    tint:'31266D', line:'49427C', secondary:'70E8FF', onAccent:'17123F',
+    water:'193B65', ray:'70E8FF', glow:'E1FCFF',
+  },
+  atlas: {
+    bg:'F3F7FA', paper:'FFFFFF', ink:'102957', accent:'234FDB', sub:'425C7E',
+    tint:'E0EDFF', line:'C7D9EA', secondary:'5AA6FA', onAccent:'FFFFFF',
+    water:'D6EEFF', ray:'18579B', glow:'7CDDFF',
+  },
+  amber: {
+    bg:'FFF3E3', paper:'FFFBF6', ink:'462312', accent:'BD420A', sub:'74432B',
+    tint:'FFE4C6', line:'F1CBAB', secondary:'FF8E37', onAccent:'FFFFFF',
+    water:'FFE1BE', ray:'933008', glow:'FFB045',
+  },
+}
+export const themes = Object.freeze(['iris','ocean',...Object.keys(artThemes)])
+export const themeName = value => themes.includes(value) ? value : 'iris'
 export const maxFile = 24 * 1024 * 1024
 export const uid = () => globalThis.crypto.randomUUID()
 const clean = value => String(value ?? '').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'').trim()
@@ -24,7 +58,14 @@ function split(line,max) {
   return out
 }
 export function isImage(data){
-  return typeof data==='string' && data.length<9*1024*1024 && /^data:image\/(?:png;base64,iVBORw0KGgo|jpeg;base64,\/9j\/)[a-zA-Z0-9+/]+=*$/.test(data)
+  return typeof data==='string' && data.length<9*1024*1024 && /^data:image\/(?:png;base64,iVBORw0KGgo|jpeg;base64,\/9j\/)[a-zA-Z0-9+/]+={0,2}$/.test(data)
+}
+function validCover(art){
+  return themes.includes(art?.theme) && isImage(art.data)
+}
+export function coverImage(deck,index){
+  const art=deck.coverArt
+  return index===0 && deck.slides[0].layout==='cover' && art?.theme===deck.theme && validCover(art) ? art.data : null
 }
 export function normalize(input) {
   if (!input || !Array.isArray(input.slides)||!input.slides.length || input.slides.length>100)throw Error('Expected 1–100 slides')
@@ -43,7 +84,13 @@ export function normalize(input) {
     if(r.body.length>5000||r.notes.length>12000||r.title.length>500)throw Error('Slide too long: '+(i+1))
     return r
   })
-  return {version:1,title:clean(input.title)||slides[0].title||'Slides',theme:themes.includes(input.theme)?input.theme:'iris',slides}
+  const deck={version:1,title:clean(input.title)||slides[0].title||'Slides',theme:themeName(input.theme),slides}
+  if(input.coverArt!=null){
+    if(!validCover(input.coverArt))throw Error('Expected a known cover theme and an inline PNG or JPEG')
+    const {theme,data}=input.coverArt
+    deck.coverArt={theme,data}
+  }
+  return deck
 }
 function strip(s){return s.replace(/^(?:[-*+]\s+|\d+(?:[.)]\s+|、\s*))/,'').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/\*\*|__/g,'').replaceAll(String.fromCharCode(96),'').trim()}
 const parseRow=row=>row.replace(/^\||\|$/g,'').split('|').map(x=>x.trim()).join('|')

@@ -1,5 +1,6 @@
 import PptxGenJS from 'pptxgenjs'
 import { quizOrder } from './quiz.mjs'
+import { artThemes, coverImage, themeName } from './deck.mjs'
 
 const W = 13 + 1 / 3, H = 7.5, X = 0.68, WIDTH = W - 2 * X
 const locales = {
@@ -9,6 +10,7 @@ const locales = {
   ja: { font: 'Yu Gothic', language: 'ja-JP', air: '空気', water: '水', glass: 'ガラス', answer: '正解', series: '数値' },
 }
 const palettes = {
+  ...artThemes,
   iris: {
     bg: 'F8F8FF', paper: 'FFFFFF', ink: '171936', accent: '5945DA', sub: '535873',
     tint: 'E9E6FF', line: 'D6D6EF', secondary: '9387F4', onAccent: 'FFFFFF',
@@ -57,6 +59,18 @@ function drawing(slide, colors, locale) {
   const line = (x, y, w, h, color, width = 1, dashType = 'solid') =>
     slide.addShape('line', { x, y, w, h, line: { color, width, dashType } })
   return { text, shape, rect, disc, line, c: colors, slide, locale }
+}
+
+function illustratedCover({ c, text, rect }, title, body) {
+  const x = W * .06, w = W * .39
+  // The illustration owns the right side. Reserve separate, editable text boxes on the left.
+  const height = Math.min(3.1, Math.ceil(units(title) / 6) * 1.25)
+  const bottom = !body ? (H + height) / 2 : units(body) > 65 ? 3.5 : 4.15
+  const y = Math.max(1.05, bottom - height)
+  rect(x, y - .45, .8, .08, c.accent)
+  rect(x + .94, y - .45, .8, .08, c.secondary)
+  text(title, x, y, w, bottom-y, 59, { bold:true, valign:'bottom', objectName:'Title' })
+  text(body, x, bottom+.26, w, H-bottom-.97, 21, { color:c.sub, valign:'top', objectName:'Subtitle' })
 }
 
 function cover({ c, text, disc, line }, title, body) {
@@ -268,17 +282,24 @@ export async function makePptx(deck) {
   pptx.author = 'Lino PPT'
   pptx.title = clean(deck.title)
   pptx.theme = { headFontFace: locale.font, bodyFontFace: locale.font, lang: locale.language }
-  const colors = deck.theme === 'ocean' ? palettes.ocean : palettes.iris
+  const colors = palettes[themeName(deck.theme)]
   for (const [i, page] of deck.slides.entries()) {
     const slide = pptx.addSlide()
-    slide.background = { color: colors.bg }
-    const ctx = drawing(slide, colors, locale)
+    const art = coverImage(deck, i)
+    // PptxGenJS infers the background media extension from the path even for embedded data.
+    slide.background = art
+      ? { data:art, path:art.startsWith('data:image/jpeg;') ? 'preencoded.jpeg' : 'preencoded.png' }
+      : { color: colors.bg }
+    const palette = art && colors.coverInk
+      ? { ...colors, ink:colors.coverInk, sub:colors.coverInk, accent:colors.coverAccent }
+      : colors
+    const ctx = drawing(slide, palette, locale)
     const title = clean(page.title), body = clean(page.body).trim()
     const rows = body.split(/\r?\n/).map(s => s.trim()).filter(Boolean)
     if (page.layout !== 'cover') header(ctx, title, pptx.title, i+1, deck.slides.length)
     let answer = ''
     switch (page.layout) {
-      case 'cover': cover(ctx, title || pptx.title, body); break
+      case 'cover': (art ? illustratedCover : cover)(ctx, title || pptx.title, body); break
       case 'steps': steps(ctx, rows); break
       case 'compare': compare(ctx, rows); break
       case 'image': imagePage(ctx, rows, page.image, title); break

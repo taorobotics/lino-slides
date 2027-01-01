@@ -27,13 +27,23 @@ article|产品介绍|產品介紹|Product demo|製品紹介
 report|季度复盘|季度回顧|Quarterly review|四半期報告
 reportTitle|本季度的产品进展|本季產品進度|Product highlights|今期の進捗
 slide|页|頁|slides|枚
+jump|跳转到指定页|跳至指定頁|Go to slide|スライドへ移動
+targetCount|目标页数|目標頁數|Target length|目標枚数
+autoCount|自动|自動|Auto|自動
+batchInfo|先生成大纲再分批写作，共请求 {n} 次。每次都会发送原稿，可能产生费用。|先產生大綱再分批撰寫，共請求 {n} 次。每次都會傳送原稿，可能產生費用。|Outline and batches take {n} requests. Each sends the source and may incur charges.|構成と本文の作成で計 {n} 回原稿を送信し、利用料がかかる場合があります。
+replaceSource|用导入的文件替换输入框中的内容？|用匯入的檔案取代輸入框內容？|Replace the current input with this file?|入力内容をファイルの内容に置き換えますか？
+planning|正在梳理大纲…|正在整理大綱…|Planning the outline…|構成を作成中…
+written|已完成|已完成|Completed|作成済み
+formatError|模型返回的页数或格式不符。原稿已保留，可调整要求后重试。|模型回傳的頁數或格式不符。已保留原稿，可調整要求後重試。|The model returned an unexpected format or length. Your draft is unchanged.|生成結果の形式または枚数が異なります。元の原稿は保持されています。
+restartInfo|重新生成会从大纲开始，可能再次计费。|重新產生會從大綱開始，可能再次計費。|Retrying starts with a new outline and may incur more charges.|再生成は構成からやり直すため、再度料金がかかる場合があります。
+atCapacity|已达到 100 页上限，可先删除不需要的页面。|已達到 100 頁上限，可先刪除不需要的頁面。|100-slide limit reached. Remove a slide to add another.|上限の 100 枚です。追加の前に不要なスライドを削除してください。
 sponsor|赞助商|贊助商|Sponsors|スポンサー
 shop|AI 会员代充|AI 會員代儲|AI Memberships|AI サブスク代行
 apiPitch|用一个接口调用 GPT、Claude、Gemini 等模型。|透過單一介面呼叫 GPT、Claude、Gemini 等模型。|Use GPT, Claude and Gemini through one API.|ひとつの API から GPT、Claude、Gemini を利用できます。
 shopPitch|开通或续费 ChatGPT、Claude、Gemini 会员。|開通或續訂 ChatGPT、Claude、Gemini 會員。|Start or renew a ChatGPT, Claude or Gemini subscription.|ChatGPT、Claude、Gemini の新規契約や更新をサポート。
 apiCTA|查看接入方式|查看串接方式|Explore the API|接続方法を見る
 shopCTA|查看会员套餐|查看會員方案|View plans|プランを見る
-api|AI API 中转站|AI API 中轉站|AI API Gateway|AI API ゲートウェイ
+apiSponsor|AI API 中转站|AI API 中轉站|AI API Gateway|AI API ゲートウェイ
 install|安装 PPT 制作 Skill|安裝 PPT 製作 Skill|Install Skill|Skill を導入
 copy|复制提示词|複製提示詞|Copy prompt|コピー
 copied|已复制|已複製|Copied|コピーしました
@@ -95,8 +105,42 @@ badQuiz|输入 2–4 行不同选项|輸入 2–4 行不同選項|Add 2–4 dist
 badCompare|至少填写两行|至少填寫兩行|Enter at least two lines|2 行以上入力
 aiPrivacy|使用你指定的 AI 接口|使用你指定的 AI 介面|Uses your AI endpoint|指定の AI 接続先を使用
 privacy|浏览器本地处理 · 无需登录|瀏覽器本機處理 · 無需登入|Local formatting · No sign-in|ローカル整形 · ログイン不要
-apiInfo|点击生成会把输入发到你指定的接口。密钥仅在当前页面内存中使用。|按產生會將輸入傳至指定的介面。金鑰只留在此頁記憶體。|Generate sends input to this endpoint. The key stays in page memory.|生成時に入力を指定先へ送信します。キーはメモリのみで保持。
-model|模型名称|模型名稱|Model name|モデル名
+api|配置 API|設定 API|Set up API|API 設定
+apiTitle|AI 接口配置|AI 介面設定|AI API settings|AI API 設定
+configured|API 已配置|API 已設定|API set|API 設定済み
+apiInfo|本地排版无需密钥。AI 生成和重写按所选服务商的规则计费。|本機排版無需金鑰。AI 產生和改寫依所選服務商的規則計費。|Local formatting needs no key. Your provider may charge for generation and rewrites.|ローカル整形にはキーは不要です。AI 生成や書き換えには各サービスの料金が適用されます。
+apiMemory|密钥仅在当前页面内存中使用，刷新即清除。|金鑰僅在目前頁面的記憶體中使用，重新整理即清除。|Your key stays in memory for this page and clears on reload.|キーはこのページのメモリだけに保持し、再読み込み時に消去します。
+apiHint|支持 OpenAI 兼容的 Base URL 或完整的 /chat/completions 地址。|支援 OpenAI 相容的 Base URL 或完整的 /chat/completions 網址。|Enter an OpenAI-compatible base URL or a full /chat/completions URL.|OpenAI 互換のベース URL または /chat/completions を含む URL を入力してください。
+apiSave|保存配置|儲存設定|Save settings|設定を保存
+apiSaved|配置已保存，可选择「AI 生成」制作 PPT。|已儲存設定，可選擇「AI 產生」製作 PPT。|Settings saved. Choose AI writer to create slides.|設定を保存しました。AI 生成を選択してスライドを作成できます。
+apiSavedAI|配置已保存，点击「生成 PPT」开始制作。|已儲存設定，按「產生 PPT」開始製作。|Settings saved. Select Create slides to start.|設定を保存しました。「作成」を押すと生成が始まります。
+apiClear|清除配置|清除設定|Clear settings|設定を消去
+apiCleared|已清除 API 配置|已清除 API 設定|API settings cleared|設定を消去しました
+provider|服务商|服務商|Provider|サービス
+aliyun|阿里云百炼|阿里雲百煉|Alibaba Cloud Model Studio|Alibaba Cloud Model Studio
+silicon|硅基流动|矽基流動|SiliconFlow|SiliconFlow
+customApi|自定义（OpenAI 兼容）|自訂（OpenAI 相容）|Custom (OpenAI compatible)|カスタム（OpenAI 互換）
+apiRoute|由 Lino PPT 作者运营，可用同一把密钥切换多个模型。|由 Lino PPT 作者營運，可用同一把金鑰切換多個模型。|Run by the creator of Lino PPT. One key works across models.|Lino PPT の作者が運営しています。1 つのキーで複数のモデルを利用できます。
+address|接口地址|介面網址|Base URL|接続先 URL
+keyLink|获取密钥|取得金鑰|Get API key|キーを取得
+pasteKey|粘贴当前服务商的 API Key|貼上目前服務商的 API Key|Paste the provider’s API key|サービスの API キーを貼り付け
+optionalKey|无鉴权的接口可留空|無需驗證的介面可留空|Optional for endpoints without authentication|認証が不要な場合は空欄
+showKey|显示密钥|顯示金鑰|Show key|キーを表示
+hideKey|隐藏密钥|隱藏金鑰|Hide key|キーを隠す
+apiInvalid|请检查接口地址，使用 HTTPS 或本地服务地址，不含参数。|請檢查介面網址，使用 HTTPS 或本機服務網址，不含參數。|Use an HTTPS or localhost API URL without query parameters.|クエリを含まない HTTPS または localhost の URL を入力してください。
+apiFields|请检查模型 ID 和密钥。密钥只填在 API Key 栏。|請檢查模型 ID 和金鑰。金鑰只填在 API Key 欄。|Check the model ID and key. Enter the key only in the API Key field.|モデル ID とキーを確認してください。キーは API Key 欄にのみ入力します。
+apiTarget|内容将发送至|內容將傳送至|Content will be sent to|送信先
+apiAuth|服务商拒绝了请求，请检查密钥和模型权限。|服務商拒絕了請求，請檢查金鑰和模型權限。|Access denied. Check your API key and model permissions.|API キーとモデルの利用権限を確認してください。
+apiLimit|请求受限，请检查额度或稍后重试。|請求受限，請檢查額度或稍後再試。|Check your quota or try again later.|利用枠を確認するか、時間をおいて再試行してください。
+apiModel|请核对服务商提供的接口地址和模型 ID。|請核對服務商提供的介面網址和模型 ID。|Check your provider’s endpoint and model ID.|接続先とモデル ID を確認してください。
+rewriteHint|改写要求|改寫要求|Rewrite instructions|書き換えの指示
+midnight|星夜紫|星夜紫|Midnight|ミッドナイト
+garnet|绛红金|緋紅金|Garnet|ガーネット
+steel|钛银蓝|鈦銀藍|Steel|スチール
+jade|翡翠绿|翡翠綠|Jade|翡翠
+atlas|图谱蓝|圖譜藍|Atlas|アトラス
+amber|琥珀橙|琥珀橙|Amber|アンバー
+model|模型 ID|模型 ID|Model ID|モデル ID
 error|生成失败，请检查内容、接口与跨域设置。|產生失敗，請檢查內容、介面與跨域。|Generation failed. Check input, endpoint and CORS.|生成できません。入力、接続先と CORS を確認してください。
 rewrite|AI 重写本页|AI 重寫本頁|Rewrite with AI|AI で書き換え
 close|关闭|關閉|Close|閉じる

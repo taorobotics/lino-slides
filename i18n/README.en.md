@@ -33,6 +33,8 @@ Open [Lino PPT](https://slides.quizwink.com/?lang=en), choose **Local**, paste t
 
 [![Lino PPT home page with an outline field, file import and examples](../assets/home.png)](https://slides.quizwink.com/?lang=en)
 
+Open the [examples](https://slides.quizwink.com/?lang=en#examples) for a 30-slide annual review, a 24-slide company profile or a 100-slide business review. Each uses a fictional business and illustrative data with speaker notes and editable charts. Type a slide number in the editor and press Enter to jump to it. Export the project JSON to keep the cover illustration.
+
 Start the cover with `#`, each new slide with `##` and speaker notes with `>`. Try this three-slide lesson.
 
 ```markdown
@@ -69,7 +71,9 @@ Back in the editor, try switching themes, changing a list to numbered steps or u
 
 **Keep a copy of the project JSON.** It stores images, slide locks, notes and quiz keys. Keep it with your teaching materials and send students the student export. Existing PPTX files cannot be imported. Changes made in PowerPoint stay in PowerPoint.
 
-**Optional AI features.** To draft from a topic or rewrite a single slide, enter a model name, any required API key and the full URL of a Chat Completions endpoint. The endpoint must allow cross-origin requests from your browser. Your browser sends the submitted content to that service.
+**Optional AI features.** Open [Set up API](https://slides.quizwink.com/?lang=en#api), choose a provider and enter your model ID and key. Custom providers accept an OpenAI-compatible base URL or a full `/chat/completions` endpoint and must allow browser cross-origin requests. Save, select **AI writer**, enter a topic and choose **Create slides**. Single-slide rewrites use the same settings. Only generation and rewrite requests send content. Reloading the page clears the settings.
+
+Choose Auto or 10, 20, 24, 30, 50 or 100 slides. For a target of 20 or more, the AI plans an outline and writes up to 10 slides per batch. A 100-slide deck takes 11 requests to your provider. Each batch resends the source material and may incur charges. If the model returns an unexpected format or slide count, the original draft is preserved.
 
 <a name="skill"></a>
 

@@ -1,4 +1,5 @@
 import { quizOrder } from './quiz.mjs'
+import { artThemes, coverImage, themeName } from './deck.mjs'
 
 // Render the same self-contained document in the editor and on disk.
 // User input only enters escaped HTML text nodes or a narrow raster-image URL.
@@ -185,8 +186,9 @@ function renderContent(slide, type, id, student, t) {
 function page(slide,i,deck,student,t) {
   const type = slide.layout
   const heading = `<h1>${escape(slide.title)}</h1>`
+  const art = coverImage(deck,i)
   const frame = type==='cover'
-    ? `${sculpture(i)}<div class="intro fit"><div>${heading}<p>${escape(slide.body)}</p></div></div>`
+    ? `${art ? `<img class="cover-art" alt="" src="${art}">` : sculpture(i)}<div class="intro fit"><div>${heading}<p>${escape(slide.body)}</p></div></div>`
     : `<div class="headline fit">${heading}</div><div class="body fit">${renderContent(slide,type,i,student,t)}</div>`
   const source = student ? '' : escape(slide.source)
   return `<section class="page" aria-label="${t.page.replace('#',i+1)}">
@@ -211,6 +213,7 @@ main{flex:auto;min-height:0;position:relative;container-type:size;display:grid;p
   container-type:inline-size;position:absolute;inset:0;color:var(--text);background:var(--bg);visibility:hidden;pointer-events:none;overflow:hidden;
   overflow-wrap:anywhere;text-wrap:pretty;font-variant-numeric:tabular-nums}
 .ocean .page{--bg:#0c2140;--text:#fff;--sub:#bed0df;--accent:#62e4cf;--onaccent:#0c2140;--wash:#1a415d;--line:#2a4765;--panel:#142f50}
+${Object.entries(artThemes).map(([name,c])=>`.${name} .page{--bg:#${c.bg};--text:#${c.ink};--sub:#${c.sub};--accent:#${c.accent};--onaccent:#${c.onAccent};--wash:#${c.tint};--line:#${c.line};--panel:#${c.paper};--secondary:#${c.secondary}}`).join('\n')}
 .page.active,.page:only-child{visibility:visible;pointer-events:auto}
 .page.active{animation:appear .32s ease-out both}
 @keyframes appear{from{opacity:.25;transform:translateY(.7%)}to{opacity:1;transform:none}}
@@ -220,6 +223,17 @@ main{flex:auto;min-height:0;position:relative;container-type:size;display:grid;p
 .intro>div{max-width:100%}.intro>div:before{content:"";display:block;width:6cqw;height:.65cqw;margin-bottom:3.2cqw;background:var(--accent);border-radius:1cqw;box-shadow:7cqw 0 0 var(--wash)}
 h1,h3,p,ul{margin:0;padding:0}h1{font-size:1em;letter-spacing:-.035em;line-height:1.25;font-weight:750;text-wrap:balance;white-space:pre-line}
 .intro p{color:var(--sub);font-size:.4375em;margin-top:2.8cqw;line-height:1.64;white-space:pre-line}
+.cover-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cover-art+.intro{--size:6.25;width:39%;justify-content:safe center;overflow:hidden}
+.cover-art+.intro>div{flex:none;width:100%}
+.cover-art+.intro>div:before{box-shadow:7cqw 0 0 var(--secondary,var(--wash))}
+.cover-art+.intro p{font-size:.36em;margin-top:2cqw}
+.cover-art+.intro p:empty{display:none}
+.garnet .cover-art~.intro,.garnet .cover-art~.intro p,.garnet .cover-art~footer,.garnet .cover-art~footer b{color:#fff8eb}
+.garnet .cover-art+.intro>div:before{background:#ffdc88}
+.jade .cover-art+.intro:lang(zh) h1{max-width:4.4em;text-wrap:wrap}
+.jade .cover-art~footer,.jade .cover-art~footer b{color:#fff;text-shadow:0 .1em .3em #032e32}
+.midnight .bar:nth-child(even) i{background:var(--secondary);opacity:1}
 .sculpture{position:absolute;right:1%;top:0;width:47.5%;height:100%;color:var(--accent);background:radial-gradient(ellipse at 50% 49%,var(--wash),transparent 66%)}
 .float{animation:levitate 7.5s ease-in-out infinite alternate}
 @keyframes levitate{from{transform:translateY(4px)}to{transform:translateY(-8px)}}
@@ -451,7 +465,7 @@ export function makeHtml(deck, options = {}) {
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>${escape(deck.title || 'Lino PPT')}</title><style>${styles}</style></head>
-<body class="${deck.theme==='ocean'?'ocean':'iris'}${preview?' embed':''}">
+<body class="${themeName(deck.theme)}${preview?' embed':''}">
 <main><div id="film">${pages}</div></main>${preview?'':navigation(student,t)}
 <script>
 const t=${JSON.stringify(scriptText)}

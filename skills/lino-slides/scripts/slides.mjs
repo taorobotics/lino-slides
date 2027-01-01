@@ -8,7 +8,7 @@ import {makePptx} from '../lib/pptx.mjs'
 async function run(){
   const args=process.argv.slice(2)
   if(args.includes('--help')||!args.length){
-    console.log('node slides.mjs INPUT.md|INPUT.json --out NEW_DIRECTORY [--theme iris|ocean] [--student] [--check]')
+    console.log(`node slides.mjs INPUT.md|INPUT.json --out NEW_DIRECTORY [--theme ${themes.join('|')}] [--student] [--check]`)
     return
   }
   const path=resolve(args.shift())

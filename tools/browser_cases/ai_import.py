@@ -69,6 +69,87 @@ def _word_document():
 
 
 class AiImportCases:
+    def test_api_settings(self):
+        page = self.page
+        provider = page.locator('#provider')
+        secret = page.locator('#secret')
+        popup = page.locator('#popup')
+        save = page.locator('#apiForm button[type=submit]')
+        for lang, width in (('zh-CN', 320), ('zh-Hant', 390), ('en', 768), ('ja', 1440)):
+            with self.subTest(lang=lang):
+                page.set_viewport_size({'width': width, 'height': 800})
+                page.goto(self.url + '?lang=' + lang + '#api')
+                expect(page.locator('html')).to_have_attribute('lang', lang)
+                expect(save).to_be_visible()
+                expect(provider.locator('option:checked')).to_contain_text('LinoRoute')
+                expect(secret).to_have_attribute('type', 'password')
+                self.assertTrue(popup.evaluate('el => el.scrollWidth <= el.clientWidth + 1'))
+                page.keyboard.press('Escape')
+                expect(popup).to_be_hidden()
+
+        self.click('api')
+        secret.fill('TEST-ONLY-NOT-A-KEY')
+        provider.select_option('custom')
+        expect(secret).to_have_value('')
+        page.locator('#model').fill('local-simulation')
+        page.locator('#endpoint').fill('http://example.invalid/v1')
+        save.click()
+        expect(save).to_be_visible()
+        page.locator('#endpoint').fill(self.url + 'mock/v1')
+        secret.fill('TEST-ONLY-NOT-A-KEY')
+        save.click()
+        expect(popup).to_be_hidden()
+        self.click('api')
+        expect(provider).to_have_value('custom')
+        expect(secret).to_have_value('TEST-ONLY-NOT-A-KEY')
+        popup.locator('[data-do="clear-api"]').click()
+        expect(popup).to_be_hidden()
+        self.click('api')
+        expect(secret).to_have_value('')
+        expect(popup.locator('[data-do="clear-api"]')).to_be_hidden()
+
+    def test_batched_generation(self):
+        page = self.page
+        calls = []
+
+        def reply(route):
+            body = route.request.post_data_json
+            calls.append(body)
+            if len(calls) == 1:
+                content = '\n'.join(f'{n}. 议题{n}' for n in range(1, 101))
+            else:
+                start = (len(calls) - 2) * 10 + 1
+                content = '\n'.join(('#' if n == 1 else '##') + f' 议题{n}\n正文\n> 讲稿{n}'
+                                    for n in range(start, start + 10))
+            route.fulfill(json={'choices': [{'message': {'role': 'assistant', 'content': content}}]})
+
+        page.route(self.url + 'mock/chat/completions', reply)
+        page.locator('details.engine summary').click()
+        self.click('engine:ai')
+        page.locator('#targetCount').select_option('100')
+        expect(page.locator('#batchInfo')).to_contain_text('11')
+        page.locator('#file').set_input_files({
+            'name':'材料.txt', 'mimeType':'text/plain', 'buffer':'请做一份详细的经营分析会材料'.encode()
+        })
+        expect(page.locator('#raw')).to_have_value('请做一份详细的经营分析会材料')
+        self.click('create')
+        page.locator('#provider').select_option('custom')
+        page.locator('#endpoint').fill(self.url + 'mock')
+        page.locator('#model').fill('local-simulation')
+        page.locator('#apiForm button[type=submit]').click()
+        expect(page.locator('#targetCount')).to_have_value('100')
+        self.assertFalse(calls)
+        self.click('create')
+        expect(page.locator('.thumb')).to_have_count(100)
+        self.assertEqual(len(calls), 11)
+        self.assertEqual(_draft(page)['deck']['slides'][-1]['notes'], '讲稿100')
+        self.click('home')
+        self.click('api')
+        self.click('toggle-key')
+        expect(page.locator('#secret')).to_have_attribute('type', 'text')
+        page.keyboard.press('Escape')
+        expect(page.locator('#raw')).to_be_visible()
+
     def test_mock_ai(self):
         page = self.page
         endpoint = self.url + 'mock/v1/chat/completions'
@@ -110,12 +191,16 @@ class AiImportCases:
         page.locator('details.engine summary').click()
         action('engine:ai').click()
         action('create').click()
-        page.locator('#endpoint').fill(endpoint)
+        page.locator('#provider').select_option('custom')
+        page.locator('#endpoint').fill(self.url + 'mock/v1')
         page.locator('#model').fill('local-simulation')
-        expect(page.locator('#instructions')).to_have_value(prompt)
         expect(page.locator('#secret')).to_have_value('')
-        submit = page.locator('#aiForm button')
-        submit.click()
+        save = page.locator('#apiForm button[type=submit]')
+        save.click()
+        expect(page.locator('#popup')).to_be_hidden()
+        expect(page.locator('#raw')).to_have_value(prompt)
+        self.assertEqual(calls, [])
+        action('create').click()
         expect(page.locator('.thumb')).to_have_count(5)
         payload, auth = calls[0]
         self.assertIsNone(auth)
@@ -132,7 +217,14 @@ class AiImportCases:
         selected = before['deck']['slides'][2]
         action('rewrite').click()
         page.locator('#instructions').fill(instruction)
+        page.locator('#popup [data-do="api"]').click()
+        page.locator('#endpoint').fill(endpoint)
+        page.locator('#model').fill('local-rewrite')
         page.locator('#secret').fill(marker)
+        save.click()
+        expect(page.locator('#instructions')).to_have_value(instruction)
+        self.assertEqual(len(calls), 1)
+        submit = page.locator('#aiForm button[type=submit]')
         submit.click()
         expect(submit).to_be_enabled()
         expect(page.locator('#aiMessage')).not_to_be_empty()
@@ -142,6 +234,7 @@ class AiImportCases:
         self.assertEqual(len(calls), 3)
         self.assertEqual(calls[1], calls[2])
         payload, auth = calls[2]
+        self.assertEqual(payload['model'], 'local-rewrite')
         self.assertEqual(auth, 'Bearer ' + marker)
         self.assertNotIn(marker, json.dumps(payload))
         expected_input = '\n'.join([instruction, selected['title'], selected['body'], selected['notes']])
@@ -159,10 +252,9 @@ class AiImportCases:
 
         # Switching origins must not send a previously supplied credential.
         action('rewrite').click()
+        page.locator('#popup [data-do="api"]').click()
         expect(page.locator('#secret')).to_have_value(marker)
         page.locator('#endpoint').fill(endpoint.replace('127.0.0.1', 'localhost'))
-        page.locator('#instructions').fill(instruction)
-        submit.click()
         expect(page.locator('#secret')).to_have_value('')
         storage = page.evaluate("""() => ({
             local: {...localStorage}, session: {...sessionStorage}, writes: window.storageWrites
@@ -173,6 +265,7 @@ class AiImportCases:
         action('resume').click()
         self.assertEqual(_draft(page), after)
         action('rewrite').click()
+        expect(page.locator('#apiForm')).to_be_visible()
         expect(page.locator('#secret')).to_have_value('')
         self.assertNotIn(marker, page.evaluate('JSON.stringify([localStorage, sessionStorage])'))
         self.assertEqual(len(calls), 3)

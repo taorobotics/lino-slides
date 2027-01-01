@@ -260,6 +260,57 @@ class WebTests(AiImportCases, unittest.TestCase):
         self.assertEqual(p.evaluate("getSelection().toString()"), p.locator("#inline-installation").text_content())
         self.check_layout()
 
+    def test_illustrated_samples_export(self):
+        p = self.page
+        expect(p.locator(".cards .sample")).to_have_count(9)
+        for index, title in ((3, "云栈物流"), (4, "城市通勤观察"), (5, "浮光声学")):
+            with self.subTest(title=title):
+                self.click(f"demo:{index}")
+                expect(p.locator(".thumb")).to_have_count(6)
+                frame = p.frame_locator("#frame")
+                expect(frame.locator(".cover-art")).to_be_visible()
+                expect(frame.locator("h1")).to_have_text(title)
+                p.locator("#title").fill(title + " 2027")
+                expect(frame.locator("h1")).to_have_text(title + " 2027")
+                with ZipFile(self.save("ppt")) as deck:
+                    first = deck.read("ppt/slides/slide1.xml").decode()
+                    self.assertIn("<a:t>" + title + " 2027</a:t>", first)
+                    self.assertIn("<a:blipFill", first)
+                    charts = [n for n in deck.namelist() if re.fullmatch(r"ppt/charts/chart\d+\.xml", n)]
+                    self.assertEqual(len(charts), 1)
+                    self.assertIn(b"<c:barChart>", deck.read(charts[0]))
+                html = self.save("html").read_text("utf-8")
+                self.assertIn('class="cover-art" alt="" src="data:image/jpeg;base64,', html)
+                self.assertIn("<h1>" + title + " 2027</h1>", html)
+                self.click("home")
+
+    def test_business_samples_jump_and_export(self):
+        p = self.page
+        for i, count in ((6, 30), (7, 24), (8, 100)):
+            with self.subTest(count=count):
+                p.locator(f'.cards [data-do="demo:{i}"]').click()
+                expect(p.locator(".thumb")).to_have_count(count)
+                expect(p.frame_locator("#frame").locator(".cover-art")).to_be_visible()
+                slides = p.evaluate("JSON.parse(localStorage.getItem('lino:slides:draft:v1')).deck.slides")
+                self.assertTrue(all(slide["notes"].strip() for slide in slides))
+                self.assertEqual(len(set(s["title"] for s in slides)), count)
+                p.locator("#pageNo").fill(str(count))
+                p.locator("#pageNo").press("Enter")
+                expect(p.locator("#title")).to_have_value(slides[-1]["title"])
+                expect(p.locator('[data-do="next"]')).to_be_disabled()
+                if count == 100:
+                    self.click("add")
+                    expect(p.locator("#toast")).to_contain_text("100")
+                    expect(p.locator(".thumb")).to_have_count(100)
+                with ZipFile(self.save("ppt")) as z:
+                    self.assertEqual(sum(bool(re.fullmatch(r'ppt/slides/slide\d+\.xml', f))
+                                         for f in z.namelist()), count)
+                    self.assertIn(b"<a:blipFill", z.read("ppt/slides/slide1.xml"))
+                    self.assertIn(slides[-1]["title"].encode(), z.read(f"ppt/slides/slide{count}.xml"))
+                    self.assertIn(slides[-1]["notes"].encode(), z.read(f"ppt/notesSlides/notesSlide{count}.xml"))
+                self.assertEqual(self.save("html").read_text("utf-8").count('<section class="page"'), count)
+                self.click("home")
+
     def test_edit_lock_history_and_resume(self):
         p = self.page
         p.fill("#raw", "# Seminar\nA talk\n## [steps] Two\nStep one\nStep two")
@@ -365,7 +416,7 @@ class WebTests(AiImportCases, unittest.TestCase):
         p.goto(html.as_uri())
         p.emulate_media(media="print")
         pdf = p.pdf(prefer_css_page_size=True, print_background=True)
-        self.assertEqual(len(re.findall(rb"/Type\s*/Page\b", pdf)), 6)
+        self.assertEqual(len(re.findall(rb"/Type\s*/Page\b", pdf)), 30)
 
     def test_export_formats_and_student_privacy(self):
         self.click("demo:0")
