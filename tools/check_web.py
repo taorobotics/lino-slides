@@ -73,7 +73,7 @@ class WebTests(AiImportCases, unittest.TestCase):
         p = self.page
         p.evaluate("document.fonts.ready")
         self.assertTrue(p.evaluate("document.body.scrollWidth <= innerWidth"))
-        for selector in (".topbar", ".studiohead", ".row", ".toolbar", ".glass:visible"):
+        for selector in (".topbar", ".studiohead", ".row", ".skill-install", ".toolbar", ".glass:visible"):
             for el in p.locator(selector).all():
                 box = el.bounding_box()
                 self.assertGreaterEqual(box["x"], -1, selector)
@@ -225,9 +225,16 @@ class WebTests(AiImportCases, unittest.TestCase):
     def test_skill_prompt_and_package(self):
         p = self.page
         p.context.grant_permissions(["clipboard-read", "clipboard-write"])
-        p.goto(self.url + "#skill")
-        prompt = p.locator("#installation").text_content()
+        inline = p.locator(".composer + .skill-install #inline-installation")
+        expect(inline).to_be_visible()
+        prompt = inline.text_content()
         self.assertIn("taorobotics/lino-slides/tree/main/skills/lino-slides", prompt)
+        self.click("copy:inline-installation")
+        expect(p.locator('[data-do="copy:inline-installation"]')).to_have_text("已复制")
+        expect(p.locator("dialog")).to_be_hidden()
+        self.assertEqual(p.evaluate("navigator.clipboard.readText()").splitlines(), prompt.splitlines())
+        p.goto(self.url + "#skill")
+        self.assertEqual(p.locator("#installation").text_content(), prompt)
         self.click("copy:installation")
         expect(p.locator('[data-do="copy:installation"]')).to_have_text("已复制")
         self.assertEqual(p.evaluate("navigator.clipboard.readText()").splitlines(), prompt.splitlines())
@@ -239,6 +246,15 @@ class WebTests(AiImportCases, unittest.TestCase):
             for f in ("SKILL.md", "scripts/slides.mjs", "package-lock.json", "examples/light.md"):
                 self.assertEqual(package.read("lino-slides/" + f), (SKILL / f).read_bytes())
             self.assertFalse(any("node_modules/" in f for f in package.namelist()))
+
+    def test_inline_installation_without_clipboard(self):
+        p = self.page
+        p.set_viewport_size({"width": 320, "height": 700})
+        p.evaluate("Object.defineProperty(navigator, 'clipboard', { value: undefined })")
+        self.click("copy:inline-installation")
+        expect(p.locator('[data-do="copy:inline-installation"]')).to_have_text("已选中，请手动复制")
+        self.assertEqual(p.evaluate("getSelection().toString()"), p.locator("#inline-installation").text_content())
+        self.check_layout()
 
     def test_edit_lock_history_and_resume(self):
         p = self.page

@@ -370,21 +370,55 @@ h1 svg {
 .engine summary > span svg {
   color: var(--purple);
 }
-.subline {
-  font-size: 13px;
-  color: #757590;
-  gap: 15px;
-  margin: 18px 3px 0;
+.skill-install {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 7px 14px;
+  margin-top: 16px;
+  padding: 12px 16px 14px;
+  border-radius: 17px;
+  background: #ffffffa6;
+  box-shadow: var(--rim);
+  text-align: left;
 }
-.subline > span {
+.skill-install h2 {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 7px;
+  font-size: 15px;
+  color: var(--purple);
 }
-.subline button {
-  color: #5240b8;
-  border-right: 1px solid #d4d2e4;
-  padding-right: 15px;
+.subline {
+  gap: 5px;
+  font-size: 12px;
+  color: var(--sub);
+}
+@media (min-width: 621px) {
+  .subline {
+    border-left: 1px solid #d4d2e4;
+    padding-left: 14px;
+  }
+}
+.skill-install .prompt {
+  grid-column: 1 / -1;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #394866;
+  text-wrap: pretty;
+  user-select: all;
+}
+.skill-install .soft {
+  grid-area: 1 / -2;
+  font-size: 13px;
+  min-height: 34px;
+  padding: 4px 12px;
+  border-radius: 10px;
+  white-space: normal;
+  max-width: 155px;
+}
+.skill-install .soft:disabled {
+  opacity: 1;
 }
 .showroom {
   min-width: 0;
@@ -1032,6 +1066,8 @@ dialog p {
 .prompt {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+dialog .prompt {
   background: #f6f6fe;
   border: 1px solid #ecebfa;
   border-radius: 13px;
@@ -1145,9 +1181,6 @@ dialog.show {
   .composer {
     position: relative;
     z-index: 2;
-  }
-  .subline {
-    justify-content: center;
   }
   .showroom {
     width: min(540px, 92%);
@@ -1359,13 +1392,16 @@ dialog.show {
   .engine summary > span {
     gap: 3px;
   }
-  .subline {
-    font-size: 12px;
-    gap: 10px;
-    flex-wrap: wrap;
+  .skill-install {
+    padding: 12px;
+    gap: 9px;
+    grid-template-columns: 1fr auto;
   }
-  .subline button {
-    padding-right: 10px;
+  .subline {
+    grid-area: 3 / 1 / 4 / -1;
+  }
+  .skill-install .soft {
+    min-height: 38px;
   }
   .showbar {
     font-size: 12px;
@@ -1478,9 +1514,6 @@ dialog.show {
   }
   .row {
     gap: 6px;
-  }
-  .subline > span {
-    font-size: 11px;
   }
   .topbar .brand {
     font-size: 17px;
@@ -1685,7 +1718,7 @@ dialog::backdrop {
   box-shadow: var(--rim);
   background: var(--ice);
 }
-.prompt {
+dialog .prompt {
   background: #fff9;
   border-color: #ffffffbd;
   box-shadow: var(--rim);
@@ -1824,6 +1857,7 @@ body:not(.working) {
   .header,
   .studiohead,
   .composer,
+  .skill-install,
   dialog:not(.show) {
     background: #fafaff;
     backdrop-filter: none;

@@ -143,7 +143,7 @@ const sponsors = `<aside class="partners" id="sponsors" aria-labelledby="partner
    <h2 id="partners-title">${t('sponsor')}</h2>
    <div class="offers">${partner('api', 'https://linoroute.com/')}${partner('shop', 'https://shop.linoroute.com/')}</div>
  </aside>`
-function openSkill() {
+function installPrompt(id, buttonClass) {
   const install =
     pick(
       '请为当前 AI 助手安装 lino-slides Skill。',
@@ -160,6 +160,9 @@ function openSkill() {
       'Preserve local edits. Follow SKILL.md, render a sample to PPTX and HTML, and verify the files.',
       '既存の変更を保ち、SKILL.md に従ってサンプルの PPTX と HTML を生成し、結果を確認してください。',
     )
+  return `<div class="prompt" id="${id}">${esc(install)}</div>${btn('copy:' + id, t('copy'), Copy, buttonClass)}`
+}
+function openSkill() {
   const example = pick(
     '用 Lino Slides 把我给的文章做成 5 分钟产品分享，保留引用，逐页写讲稿，交付可编辑 PPTX、离线互动网页和项目文件。',
     '請用 Lino Slides 把文章做成五分鐘的產品介紹，提供逐頁講稿、PPTX、互動網頁和專案檔。',
@@ -167,7 +170,7 @@ function openSkill() {
     'Lino Slides で記事を 5 分間の製品紹介にまとめ、ノート付き PPTX、HTML、プロジェクトを作成してください。',
   )
   dialog(
-    `<h2>${t('install')}</h2><p>${t('skillInfo')}</p><div class="prompt" id="installation">${esc(install)}</div>${btn('copy:installation', t('copy'), Copy, 'primary')}<h3>${t('examplePrompt')}</h3><div class="prompt" id="example">${example}</div>${btn('copy:example', t('copy'), Copy, 'soft')}<div class="footlinks"><a href="./lino-slides.zip" download>${t('download')}</a>${link(gh + '/tree/main/skills/lino-slides', 'GitHub')}</div>`,
+    `<h2>${t('install')}</h2><p>${t('skillInfo')}</p>${installPrompt('installation', 'primary')}<h3>${t('examplePrompt')}</h3><div class="prompt" id="example">${example}</div>${btn('copy:example', t('copy'), Copy, 'soft')}<div class="footlinks"><a href="./lino-slides.zip" download>${t('download')}</a>${link(gh + '/tree/main/skills/lino-slides', 'GitHub')}</div>`,
   )
 }
 function home() {
@@ -183,7 +186,11 @@ function home() {
   ${dropdown(engine, `<span id="engine">${icon(engine === 'ai' ? Sparkles : FileText, 16)}${t(engine)}</span>`, ['local', 'ai'].map((k) => btn('engine:' + k, t(k), k === 'local' ? FileText : Sparkles, '', 'aria-pressed="' + (engine === k) + '"')).join(''), 'engine')}
   ${btn('import', t('import'), FileUp, 'plain', 'title="Markdown · TXT · DOCX · JSON"')}
   ${btn('create', t('generate'), Sparkles, 'primary go')}</div></div>
-  <div class="subline">${btn('skill', t('install'), SquareTerminal)}<span>${icon(ShieldCheck, 15)}${t(engine === 'ai' ? 'aiPrivacy' : 'privacy')}</span></div></div>
+  <section class="skill-install" aria-labelledby="install-title">
+    <h2 id="install-title">${icon(SquareTerminal)}${t('install')}</h2>
+    <span class="subline">${icon(ShieldCheck, 15)}${t(engine === 'ai' ? 'aiPrivacy' : 'privacy')}</span>
+    ${installPrompt('inline-installation', 'soft')}
+  </section></div>
   <div class="showroom"><button data-do="demo:0" class="stack" title="${t('try')}"><span class="face"><span class="kicker"><i></i>${t('sky')}</span><strong>${t('optics')}</strong><small>01　/　0${sample(0).slides.length}</small></span></button>
   <div class="showbar">${btn('demo:0', t('try'), Play, 'try')}<i></i>${t('sky')}　·　${sample(0).slides.length} ${t('slide')}</div></div>
   </div></section>
