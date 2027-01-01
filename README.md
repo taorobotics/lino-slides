@@ -33,7 +33,36 @@
 
 [![Lino PPT 首页，粘贴讲稿、导入文件或打开示例](assets/home.png)](https://slides.quizwink.com/)
 
-在[示例库](https://slides.quizwink.com/#examples)选择一套 PPT，直接替换内容。年终总结有 30 页，按十家门店的业绩差距、顾客反馈和次年预算展开。24 页公司介绍以精密零件从图纸到交付的过程为主线。100 页集团经营分析会包含部门复盘和预算决策。三套均使用虚构企业和模拟数据，附逐页讲稿及可编辑图表。输入工作台上方的页码并按回车可快速跳转。下载项目 JSON 可保留封面插画。
+打开[示例库](https://slides.quizwink.com/#examples)按场景筛选。**19 套 PPT 共 574 页**，每页都附演讲备注。可以从 25 页的个人述职开始，也可以打开 100 页的集团经营分析，在工作台上方输入 `91` 并按回车，直接看决策摘要。
+
+<details>
+<summary>查看 19 套示例的页数、主题和 Markdown 原稿</summary>
+
+| 分类 | 示例 | 页数 | 主题 |
+| --- | --- | ---: | --- |
+| 年终与计划 | [年终工作总结](skills/lino-slides/examples/annual.md) | 30 | 绛红金 |
+| 年终与计划 | [个人年终述职报告](skills/lino-slides/examples/appraisal.md) | 25 | 雾霭蓝 |
+| 年终与计划 | [公司年会盛典](skills/lino-slides/examples/gala.md) | 30 | 香槟金 |
+| 年终与计划 | [新年度工作计划](skills/lino-slides/examples/plan.md) | 25 | 朝霞红 |
+| 商务提案 | [公司介绍](skills/lino-slides/examples/company.md) | 24 | 钛银蓝 |
+| 商务提案 | [招商加盟介绍](skills/lino-slides/examples/franchise.md) | 30 | 抹茶绿 |
+| 商务提案 | [融资商业计划书](skills/lino-slides/examples/funding.md) | 25 | 极光绿 |
+| 商务提案 | [项目投标方案](skills/lino-slides/examples/tender.md) | 50 | 蓝图 |
+| 商务提案 | [商业路演](skills/lino-slides/examples/pitch.md) | 20 | 星夜紫 |
+| 经营复盘 | [销售业绩复盘](skills/lino-slides/examples/sales.md) | 25 | 莓果紫 |
+| 经营复盘 | [集团经营分析](skills/lino-slides/examples/operations.md) | 100 | 翡翠绿 |
+| 经营复盘 | [行业研究](skills/lino-slides/examples/research.md) | 20 | 图谱蓝 |
+| 经营复盘 | [季度复盘](skills/lino-slides/examples/report.md) | 20 | 薄荷青 |
+| 品牌与产品 | [企业产品宣传册](skills/lino-slides/examples/catalog.md) | 30 | 古铜棕 |
+| 品牌与产品 | [品牌发布](skills/lino-slides/examples/launch.md) | 20 | 琥珀橙 |
+| 品牌与产品 | [产品介绍](skills/lino-slides/examples/intro.md) | 20 | 柠檬黄 |
+| 培训与教学 | [员工入职培训](skills/lino-slides/examples/onboarding.md) | 40 | 向日葵 |
+| 培训与教学 | [毕业论文答辩](skills/lino-slides/examples/defense.md) | 20 | 勃艮第红 |
+| 培训与教学 | [互动课堂](skills/lino-slides/examples/light.md) | 20 | 光谱紫 |
+
+表中链接指向简体中文原稿，网页版可切换四种语言。商务案例和答辩中的模拟数据仅供演示，请替换为自己的资料。下载项目 JSON 可保留网站封面插画。
+
+</details>
 
 用 `#` 写封面，`##` 开新页，`>` 写演讲备注。试试这三页课件。
 
@@ -73,7 +102,7 @@
 
 **按需使用 AI。** 打开右上角的[配置 API](https://slides.quizwink.com/#api)，选服务商，核对模型 ID 并填入密钥。自定义接口可填 OpenAI 兼容的 Base URL 或完整的 `/chat/completions` 地址。接口须允许浏览器跨域请求。保存后选择「AI 生成」，在首页输入主题并点「生成 PPT」。编辑器里的「AI 重写本页」沿用同一份配置。仅在发起生成或重写时发送相关内容，刷新页面会清除配置。
 
-AI 生成可选自动或 10、20、24、30、50、100 页。选定 20 页及以上时，先生成一份大纲，再每批写至多 10 页。生成 100 页会向同一个服务商发出 11 次请求，原始材料会随各批次重复发送，费用按服务商规则计算。模型返回的页数或格式不符时会停止，保留原草稿。
+AI 生成可选自动或 10、20、24、25、30、40、50、100 页。选定 20 页及以上时，先生成一份大纲，再每批写至多 10 页。生成 100 页会向同一个服务商发出 11 次请求，原始材料会随各批次重复发送，费用按服务商规则计算。模型返回的页数或格式不符时会停止，保留原草稿。
 
 <a name="skill"></a>
 

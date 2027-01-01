@@ -213,7 +213,7 @@ main{flex:auto;min-height:0;position:relative;container-type:size;display:grid;p
   container-type:inline-size;position:absolute;inset:0;color:var(--text);background:var(--bg);visibility:hidden;pointer-events:none;overflow:hidden;
   overflow-wrap:anywhere;text-wrap:pretty;font-variant-numeric:tabular-nums}
 .ocean .page{--bg:#0c2140;--text:#fff;--sub:#bed0df;--accent:#62e4cf;--onaccent:#0c2140;--wash:#1a415d;--line:#2a4765;--panel:#142f50}
-${Object.entries(artThemes).map(([name,c])=>`.${name} .page{--bg:#${c.bg};--text:#${c.ink};--sub:#${c.sub};--accent:#${c.accent};--onaccent:#${c.onAccent};--wash:#${c.tint};--line:#${c.line};--panel:#${c.paper};--secondary:#${c.secondary}}`).join('\n')}
+${Object.entries(artThemes).map(([name,c])=>`.${name} .page{--bg:#${c.bg};--text:#${c.ink};--sub:#${c.sub};--accent:#${c.accent};--onaccent:#${c.onAccent};--wash:#${c.tint};--line:#${c.line};--panel:#${c.paper};--secondary:#${c.secondary};--cover-ink:#${c.coverInk||c.ink};--cover-sub:#${c.coverInk||c.sub};--cover-accent:#${c.coverAccent||c.accent}}`).join('\n')}
 .page.active,.page:only-child{visibility:visible;pointer-events:auto}
 .page.active{animation:appear .32s ease-out both}
 @keyframes appear{from{opacity:.25;transform:translateY(.7%)}to{opacity:1;transform:none}}
@@ -229,10 +229,15 @@ h1,h3,p,ul{margin:0;padding:0}h1{font-size:1em;letter-spacing:-.035em;line-heigh
 .cover-art+.intro>div:before{box-shadow:7cqw 0 0 var(--secondary,var(--wash))}
 .cover-art+.intro p{font-size:.36em;margin-top:2cqw}
 .cover-art+.intro p:empty{display:none}
-.garnet .cover-art~.intro,.garnet .cover-art~.intro p,.garnet .cover-art~footer,.garnet .cover-art~footer b{color:#fff8eb}
-.garnet .cover-art+.intro>div:before{background:#ffdc88}
-.jade .cover-art+.intro:lang(zh) h1{max-width:4.4em;text-wrap:wrap}
-.jade .cover-art~footer,.jade .cover-art~footer b{color:#fff;text-shadow:0 .1em .3em #032e32}
+.cover-art+.intro{color:var(--cover-ink,var(--text))}
+.cover-art+.intro p,.cover-art~footer,.cover-art~footer b{color:var(--cover-sub,var(--sub))}
+.cover-art+.intro>div:before{background:var(--cover-accent,var(--accent))}
+:is(.jade,.mint) .cover-art+.intro:lang(zh) h1{max-width:4.4em;text-wrap:wrap}
+:is(.sunrise,.matcha,.volt,.marigold) .cover-art+.intro:lang(zh) h1{font-size:.88em}
+.cover-art+.intro:lang(en) h1{font-size:.9em;overflow-wrap:normal}
+.cover-art+.intro:lang(ja) h1{font-size:.8em}
+:is(.jade,.matcha,.sunrise,.blueprint,.bronze,.champagne) .cover-art~footer span:last-child{color:#fff;text-shadow:0 .06em .25em #111}
+.cover-art~footer b{color:inherit}
 .midnight .bar:nth-child(even) i{background:var(--secondary);opacity:1}
 .sculpture{position:absolute;right:1%;top:0;width:47.5%;height:100%;color:var(--accent);background:radial-gradient(ellipse at 50% 49%,var(--wash),transparent 66%)}
 .float{animation:levitate 7.5s ease-in-out infinite alternate}
@@ -257,6 +262,26 @@ footer span:first-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsi
 .sides>div+div{background:var(--wash);border-color:var(--wash)}
 .sides h3{line-height:1.4;color:var(--accent);font-size:1.24em}.sides h3+.points:not(:empty){margin-top:.65em}
 .sides li{padding-left:0}.sides li:before{display:none}
+[data-look=folio] :is(h1,h3,.sequence b),.champagne h1{font-family:Georgia,"Songti SC","Noto Serif CJK SC",SimSun,serif;letter-spacing:.015em}
+[data-look=folio] .headline{border-bottom:.13cqw solid var(--secondary)}
+[data-look=folio] .headline h1,[data-look=stage] .headline h1{padding-left:0}
+[data-look=folio] .headline h1:before,[data-look=stage] .headline h1:before{display:none}
+[data-look=folio] .intro>div:before,.champagne .intro>div:before{width:11cqw;height:.27cqw;box-shadow:none}
+[data-look=folio] .points li:before{border-radius:0;transform:rotate(45deg);box-shadow:none;background:var(--secondary)}
+[data-look=folio] .sides>div,[data-look=signal] .sides>div{border-radius:0;border-top:.35cqw solid var(--secondary)}
+[data-look=stage] .headline{align-items:center;text-align:center}
+[data-look=stage] .headline:after{content:"";position:absolute;bottom:0;width:9cqw;height:.18cqw;background:var(--accent)}
+[data-look=stage] .headline{padding-bottom:.75cqw}
+[data-look=stage] .sequence>div{text-align:center;padding:1.6cqw;border-top:.13cqw solid var(--line);border-bottom:.13cqw solid var(--line)}
+[data-look=stage] .points li:before{background:var(--secondary)}
+[data-look=studio] .sequence>div{padding:1.9cqw 2.3cqw;border:0;background:var(--wash);border-radius:1.45cqw}
+[data-look=studio] .sequence>div:nth-child(even){background:var(--panel);box-shadow:inset 0 0 0 .13cqw var(--line)}
+[data-look=studio] .headline h1:before{width:.95cqw;box-shadow:0 .45cqw 0 var(--secondary)}
+[data-look=signal] .intro>div:before{width:1.45cqw;height:1.45cqw;border-radius:0;box-shadow:2cqw 0 var(--cover-accent),4cqw 0 var(--cover-accent)}
+[data-look=signal] .headline h1:before{border-radius:0;background:linear-gradient(var(--accent) 66%,transparent 66% 75%,var(--secondary) 75%)}
+[data-look=signal] .points li:before{border-radius:0;box-shadow:none}
+[data-look=signal] .sequence b{display:inline-block;padding:0 .42em;background:var(--accent);color:var(--onaccent);font-size:1.28em;margin-bottom:.7em}
+[data-look=signal] .bar:nth-child(even) i{background:var(--secondary);opacity:1}
 .media{grid-template-columns:minmax(0,1fr) minmax(0,1.22fr);align-items:center;gap:3cqw;font-size:.86em}
 .body img{max-width:100%;object-fit:contain;display:block;max-height:34cqw;margin:auto;border-radius:1.2cqw}
 .media img{width:100%}
@@ -466,7 +491,7 @@ export function makeHtml(deck, options = {}) {
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>${escape(deck.title || 'Lino PPT')}</title><style>${styles}</style></head>
 <body class="${themeName(deck.theme)}${preview?' embed':''}">
-<main><div id="film">${pages}</div></main>${preview?'':navigation(student,t)}
+<main data-look="${artThemes[themeName(deck.theme)]?.style || ''}"><div id="film">${pages}</div></main>${preview?'':navigation(student,t)}
 <script>
 const t=${JSON.stringify(scriptText)}
 ${interactive}

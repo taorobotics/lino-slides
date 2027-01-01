@@ -2,11 +2,9 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
-import { annual } from '../src/annual-translations.js'
-import { company } from '../src/company-translations.js'
-import { operations } from '../src/operations-translations.js'
+import * as editions from '../src/catalog/locales.js'
 import JSZip from 'jszip'
-import { issues, normalize, parseFile } from '../skills/lino-slides/lib/deck.mjs'
+import { artThemes, issues, normalize, parseFile } from '../skills/lino-slides/lib/deck.mjs'
 import { makeHtml } from '../skills/lino-slides/lib/html.mjs'
 import { makePptx } from '../skills/lino-slides/lib/pptx.mjs'
 
@@ -16,36 +14,60 @@ const cover = { layout:'cover', title:'云栈物流', body:'城配合单计划' 
 const deck = { theme:'midnight', coverArt:{ theme:'midnight', data }, slides:[cover, cover] }
 const slide = (zip, n) => zip.file('ppt/slides/slide' + n + '.xml').async('string')
 
-test('business decks keep the same page structure and speaker notes across locales', () => {
-  for (const [name, texts, count] of [['annual',annual,30], ['company',company,24], ['operations',operations,100]]) {
+const catalog = [
+  ['light', 'spectrum', 20], ['intro', 'lemon', 20], ['report', 'mint', 20],
+  ['pitch', 'midnight', 20], ['research', 'atlas', 20], ['launch', 'amber', 20],
+  ['annual', 'garnet', 30], ['company', 'steel', 24], ['operations', 'jade', 100],
+  ['appraisal', 'periwinkle', 25], ['gala', 'champagne', 30], ['plan', 'sunrise', 25],
+  ['franchise', 'matcha', 30], ['funding', 'volt', 25], ['tender', 'blueprint', 50],
+  ['onboarding', 'marigold', 40], ['defense', 'claret', 20],
+  ['catalog', 'bronze', 30], ['sales', 'berry', 25],
+]
+
+test('all 19 examples have 574 slides per language with matching layouts and speaker notes', () => {
+  assert.deepEqual(Object.keys(editions).sort(), catalog.map(([name]) => name).sort())
+  assert.equal(new Set(catalog.map(([, theme]) => theme)).size, 19)
+  let total = 0
+  for (const [name, theme, count] of catalog) {
+    const texts = editions[name]
     const source = readFileSync('skills/lino-slides/examples/'+name+'.md','utf8').replaceAll('\r\n','\n')
     if (texts['zh-CN']) assert.equal(texts['zh-CN'], source)
     const layouts = parseFile(source, name+'.md').slides.map(s => s.layout)
-    for (const md of [source, texts['zh-Hant'], texts.en, texts.ja]) {
-      const doc = parseFile(md, name+'.md')
-      assert.equal(doc.slides.length, count)
-      assert.equal(new Set(doc.slides.map(s=>s.title)).size,count)
-      assert.deepEqual(issues(doc), [])
-      assert.deepEqual(doc.slides.map(s=>s.layout),layouts)
-      assert.ok(doc.slides.every(s=>s.notes.trim()))
+    total += layouts.length
+    assert.equal(layouts[0], 'cover', name)
+    for (const lang of ['zh-CN', 'zh-Hant', 'en', 'ja']) {
+      const id = name + ' / ' + lang
+      const md = lang === 'zh-CN' ? source : texts[lang]
+      assert.ok(md, id)
+      const doc = parseFile(md, name+'.md', theme)
+      assert.equal(doc.slides.length, count, id)
+      assert.equal(new Set(doc.slides.map(s=>s.title)).size, count, id)
+      assert.deepEqual(issues(doc), [], id)
+      assert.deepEqual(doc.slides.map(s=>s.layout), layouts, id)
+      assert.ok(doc.slides.every(s=>s.notes.trim()), id)
     }
   }
+  assert.equal(total, 574)
 })
 
-test('the CLI and both export formats use all business themes', async () => {
-  for (const [theme,example,bg,count] of [
-    ['midnight','pitch','17123F',6], ['atlas','research','F3F7FA',6], ['amber','launch','FFF3E3',6],
-    ['garnet','annual','FFF8F0',30], ['steel','company','F5F8FC',24], ['jade','operations','032E32',100],
-  ]) {
+test('the CLI, HTML and PPTX render each complete example with its own theme', async () => {
+  for (const [example, theme, count] of catalog) {
     const dir = 'skills/lino-slides/'
-    const info = execFileSync(process.execPath, [dir+'scripts/slides.mjs',dir+'examples/'+example+'.md','--theme',theme,'--check'])
+    const path = dir+'examples/'+example+'.md'
+    const info = execFileSync(process.execPath, [dir+'scripts/slides.mjs',path,'--theme',theme,'--check'])
     assert.deepEqual(JSON.parse(info), { theme, pages:count, issues:[] })
-    const input = normalize({ theme, slides:[cover, { layout:'bullets', title:'下一步' }] })
+    const { bg } = artThemes[theme]
+    const input = parseFile(readFileSync(path, 'utf8'), path, theme)
     const html = makeHtml(input)
     assert.ok(html.includes('<body class="'+theme+'">'))
     assert.ok(html.includes('.'+theme+' .page{--bg:#'+bg))
+    assert.equal(html.match(/<section class="page"/g).length, count, example)
     const zip = await JSZip.loadAsync(await makePptx(input))
-    for (const n of [1,2]) assert.ok((await slide(zip,n)).includes('<a:srgbClr val="'+bg+'"'))
+    assert.equal(zip.file(/^ppt\/slides\/slide\d+\.xml$/).length, count, example)
+    assert.equal(zip.file(/^ppt\/notesSlides\/notesSlide\d+\.xml$/).length, count, example)
+    assert.equal(zip.file(/^ppt\/charts\/chart\d+\.xml$/).length,
+      input.slides.filter(s => s.layout === 'chart').length, example)
+    for (const n of [1, 2, count]) assert.ok((await slide(zip,n)).includes('<a:srgbClr val="'+bg+'"'), example)
   }
 })
 

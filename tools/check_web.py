@@ -247,7 +247,10 @@ class WebTests(AiImportCases, unittest.TestCase):
         path = self.out / "skill.zip"
         result.value.save_as(path)
         with ZipFile(path) as package:
-            for f in ("SKILL.md", "scripts/slides.mjs", "package-lock.json", "examples/light.md"):
+            examples = sorted((SKILL / "examples").glob("*.md"))
+            self.assertEqual(len(examples), 19)
+            for f in ("SKILL.md", "scripts/slides.mjs", "package-lock.json",
+                      *(file.relative_to(SKILL).as_posix() for file in examples)):
                 self.assertEqual(package.read("lino-slides/" + f), (SKILL / f).read_bytes())
             self.assertFalse(any("node_modules/" in f for f in package.namelist()))
 
@@ -260,13 +263,65 @@ class WebTests(AiImportCases, unittest.TestCase):
         self.assertEqual(p.evaluate("getSelection().toString()"), p.locator("#inline-installation").text_content())
         self.check_layout()
 
+    def test_gallery_filters_and_localized_examples(self):
+        p = self.page
+        groups = {
+            "year": [6, 9, 10, 11],
+            "business": [7, 12, 13, 14, 3],
+            "review": [18, 8, 4, 2],
+            "product": [17, 5, 1],
+            "learn": [15, 16, 0],
+            "all": range(19),
+        }
+        counts = [20, 20, 20, 20, 20, 20, 30, 24, 100, 25, 30, 25, 30, 25, 50, 40, 20, 30, 25]
+        cards = p.locator("#gallery .sample")
+        for lang, width in (("zh-CN", 1440), ("zh-Hant", 768), ("en", 390), ("ja", 320)):
+            with self.subTest(lang=lang):
+                p.set_viewport_size({"width": width, "height": 880})
+                p.goto(self.url + "?lang=" + lang + "#examples")
+                expect(cards).to_have_count(19)
+                p.fill("#raw", "Draft text")
+                for category, indices in groups.items():
+                    self.click("filter:" + category)
+                    expect(p.locator('.filters [aria-pressed=true]')).to_have_attribute("data-do", "filter:" + category)
+                    expect(p.locator("#total")).to_contain_text(str(len(indices)))
+                    ids = cards.evaluate_all("items => items.map(item => Number(item.dataset.do.split(':')[1]))")
+                    self.assertCountEqual(ids, indices)
+                expect(p.locator("#raw")).to_have_value("Draft text")
+                lengths = cards.locator(".detail small").all_text_contents()
+                self.assertEqual([int(s.split()[0]) for s in lengths], [counts[i] for i in ids])
+                cards.locator("img").evaluate_all("imgs => Promise.all(imgs.map(img => img.decode()))")
+                self.check_layout()
+                if lang == "en":
+                    p.set_viewport_size({"width": 621, "height": 818})
+                    self.check_layout()
+                self.assertTrue(cards.locator(".tile").evaluate_all(
+                    "tiles => tiles.every(t => Math.abs(t.clientWidth * 9 / 16 - t.clientHeight) < 2)"
+                ))
+                self.click("filter:business")
+                title = p.locator('[data-do="demo:14"] .tile span').inner_text()
+                self.click("demo:14")
+                expect(p.locator(".thumb")).to_have_count(50)
+                frame = p.frame_locator("#frame")
+                expect(frame.locator(".cover-art")).to_be_visible()
+                expect(frame.locator("h1")).to_have_text(title)
+
+    def test_stage_headings_remain_readable(self):
+        self.click("demo:10")
+        page = self.page
+        page.goto(self.save("html").resolve().as_uri())
+        expect(page.locator(".headline h1")).to_have_count(29)
+        self.assertTrue(page.locator(".headline h1").evaluate_all(
+            "els => els.every(el => parseFloat(getComputedStyle(el).fontSize) > 20)"
+        ))
+
     def test_illustrated_samples_export(self):
         p = self.page
-        expect(p.locator(".cards .sample")).to_have_count(9)
-        for index, title in ((3, "云栈物流"), (4, "城市通勤观察"), (5, "浮光声学")):
+        for index, title, charts_expected in ((1, "SVG Picker", 1), (2, "本季度的产品进展", 3),
+                                              (3, "云栈物流", 3), (4, "城市通勤观察", 3), (5, "浮光声学", 3)):
             with self.subTest(title=title):
                 self.click(f"demo:{index}")
-                expect(p.locator(".thumb")).to_have_count(6)
+                expect(p.locator(".thumb")).to_have_count(20)
                 frame = p.frame_locator("#frame")
                 expect(frame.locator(".cover-art")).to_be_visible()
                 expect(frame.locator("h1")).to_have_text(title)
@@ -277,8 +332,9 @@ class WebTests(AiImportCases, unittest.TestCase):
                     self.assertIn("<a:t>" + title + " 2027</a:t>", first)
                     self.assertIn("<a:blipFill", first)
                     charts = [n for n in deck.namelist() if re.fullmatch(r"ppt/charts/chart\d+\.xml", n)]
-                    self.assertEqual(len(charts), 1)
-                    self.assertIn(b"<c:barChart>", deck.read(charts[0]))
+                    self.assertEqual(len(charts), charts_expected)
+                    for chart in charts:
+                        self.assertIn(b"<c:barChart>", deck.read(chart))
                 html = self.save("html").read_text("utf-8")
                 self.assertIn('class="cover-art" alt="" src="data:image/jpeg;base64,', html)
                 self.assertIn("<h1>" + title + " 2027</h1>", html)
@@ -342,6 +398,7 @@ class WebTests(AiImportCases, unittest.TestCase):
     def test_image_project_round_trip_and_invalid_file(self):
         p = self.page
         self.click("demo:1")
+        expect(p.frame_locator("#frame").locator(".cover-art")).to_be_visible()
         png = p.locator(".canvas").screenshot()
         p.set_input_files("#picture", {"name": "one.png", "mimeType": "image/png", "buffer": png})
         expect(p.locator(".field [aria-pressed=true]")).to_have_attribute("data-do", "layout:image")
@@ -363,7 +420,7 @@ class WebTests(AiImportCases, unittest.TestCase):
         show = p.frame_locator("#show")
         # The initial angle is part of the HTML. Wait for the presenter to select
         # the page and size it before interacting with the embedded controls.
-        expect(show.locator("nav output")).to_have_text("4 / 6")
+        expect(show.locator("nav output")).to_have_text("4 / 20")
         reading = show.locator(".page.active .reading strong")
         expect(reading).to_be_visible()
         reading.evaluate("async el => { await el.ownerDocument.fonts.ready }")
@@ -379,8 +436,9 @@ class WebTests(AiImportCases, unittest.TestCase):
         show.locator('input[type="range"]').press("Home")
         expect(show.locator(".reading strong")).to_have_text("0.0°")
         show.locator("#next").click()
-        show.locator(".answers button[data-match]").click()
-        expect(show.locator(".feedback")).not_to_be_empty()
+        expect(show.locator("nav output")).to_have_text("5 / 20")
+        show.locator(".page.active .answers button[data-match]").click()
+        expect(show.locator(".page.active .feedback")).not_to_be_empty()
         show.locator("#memo").click()
         expect(show.locator("#notes")).to_contain_text("法线量角")
         p.keyboard.press("Escape")
@@ -393,6 +451,9 @@ class WebTests(AiImportCases, unittest.TestCase):
         expect(p.locator(".reading strong")).to_have_text("32.0°")
         p.locator('[data-index="1"]').click()
         expect(p.locator(".reading strong")).to_have_text("28.1°")
+        p.keyboard.press("End")
+        expect(p.locator("nav output")).to_have_text("20 / 20")
+        expect(p.locator(".page.active h1")).to_have_text("用一张图解释折射")
         self.assertEqual(p.evaluate("document.querySelectorAll('script[src],link[href]').length"), 0)
 
     def test_mobile_storage_failure_keeps_project_downloadable(self):
@@ -424,7 +485,7 @@ class WebTests(AiImportCases, unittest.TestCase):
         note = "PRIVATE-NOTE-5462"
         self.page.fill("#notes", note)
         with ZipFile(self.save("ppt")) as pptx:
-            self.assertEqual(len([n for n in pptx.namelist() if re.fullmatch(r"ppt/slides/slide\d+\.xml", n)]), 6)
+            self.assertEqual(len([n for n in pptx.namelist() if re.fullmatch(r"ppt/slides/slide\d+\.xml", n)]), 20)
             self.assertIn(note.encode(), pptx.read("ppt/notesSlides/notesSlide4.xml"))
         self.assertIn(note, self.save("md").read_text(encoding="utf8"))
         png = self.save("png").read_bytes()

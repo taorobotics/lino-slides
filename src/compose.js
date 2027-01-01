@@ -10,6 +10,7 @@ const slides = grounding + 'Return Markdown slides only. Use short titles, one s
   'only actual data). Avoid repeated slides. '
 const first = 'Start with one # cover, then use ## for every other slide.'
 const batchSize = 10
+export const slideCounts = [0, 10, 20, 24, 25, 30, 40, 50, 100]
 
 function check(ok) {
   if (!ok) throw Error('format')
@@ -58,7 +59,7 @@ function readSlides(raw, expected, start, seen) {
 
 // No network or retry logic here. The caller owns cancellation, credentials and request timeouts.
 export async function composeDeck({ input, theme, count = 0, ask, progress = () => {} }) {
-  check([0, 10, 20, 24, 30, 50, 100].includes(count) && typeof input === 'string' && input.trim())
+  check(slideCounts.includes(count) && typeof input === 'string' && input.trim())
   progress(0, count)
   const seen = new Set()
   const pages = []

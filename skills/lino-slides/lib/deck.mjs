@@ -1,7 +1,25 @@
 // This is the only document boundary shared by the browser, CLI and agent.
 export const layouts = ['cover','bullets','steps','compare','image','chart','table','quiz','optics']
 // Color tokens shared by the HTML and PowerPoint renderers, never from a project file.
+function palette(style, colors) {
+  const [bg,paper,ink,accent,sub,tint,line,secondary,onAccent,coverInk,coverAccent] = colors.split(' ')
+  return {style,bg,paper,ink,accent,sub,tint,line,secondary,onAccent,coverInk,coverAccent,
+    water:tint,ray:accent,glow:secondary}
+}
 export const artThemes = {
+  periwinkle: palette('studio','F6F7FF FFFFFF 182058 4345C5 485783 E4E7FF C6CEF6 9495F5 FFFFFF'),
+  champagne: palette('stage','16121B 241D24 FFF2D7 F7CD85 D9BFA1 352A30 645045 DC9955 291919'),
+  sunrise: palette('studio','FFFAF3 FFFFFF 581C32 B82839 7F4940 FFE0CE F5C9B2 FB8D47 FFFFFF'),
+  matcha: palette('folio','FAF7E9 FFFFFA 193E2D 2F6045 4E644A E2EBD3 C6D4AA A79448 FFFFFF'),
+  volt: palette('signal','101D23 162B30 F1F7F1 C2F975 ABC6CA 1D3C40 345155 3DCCAD 112321'),
+  blueprint: palette('signal','F3F8FF FFFFFF 082E53 0A5292 3F5875 DEECFA C2D6E7 E59D33 FFFFFF EEF8FF FFC764'),
+  marigold: palette('studio','FFFBEB FFFFFF 152651 1649B5 515A77 FFEAC2 E8DDB3 F2953A FFFFFF'),
+  claret: palette('folio','FBF6EC FFFFFD 3D1722 821F36 75454A F0E3D2 E8D4BA B1924F FFFFFF'),
+  bronze: palette('folio','26201B 31271F FFF0D7 EBC385 DCC5AC 493829 785F47 B77741 302214'),
+  berry: palette('stage','22163B 32204E FFF0F3 FFAC86 DAC7F4 44295B 6D527B FC688B 271638'),
+  spectrum: palette('','151039 261E56 F8F5FF B6BBFF D3CEEF 322976 585095 77DFEE 19152F FFFFFF FFDA83'),
+  lemon: palette('studio','FFFBEF FFFFFF 201B0E 74520B 6C5737 FFEDAA DCD1A1 FFB71D FFFFFF 201B0E 6141C8'),
+  mint: palette('signal','F3FBFA FFFFFF 0D3943 066D63 385C5E D7F3EA BADDD8 F1B648 FFFFFF'),
   garnet: {
     bg:'FFF8F0', paper:'FFFFFF', ink:'49101B', accent:'AF1227', sub:'793442',
     tint:'FFE6D9', line:'EED2C9', secondary:'EA9528', onAccent:'FFFFFF',

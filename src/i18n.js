@@ -23,6 +23,21 @@ optics|光的折射|光的折射|Light refraction|光の屈折
 sky|互动课堂|互動課堂|Science lesson|授業
 try|打开示例|開啟範例|Try example|作例を開く
 example|从示例开始|從範例開始|Start with an example|作例から始める
+sampleCount|{n} 套示例|{n} 套範例|{n} examples|{n} 件の作例
+byUse|按场景筛选|依情境篩選|Filter examples|用途で絞り込み
+periwinkle|雾霭蓝|霧藍|Periwinkle|藤色
+champagne|香槟金|香檳金|Champagne|シャンパン
+sunrise|朝霞红|朝霞紅|Sunrise|朝焼け
+matcha|抹茶绿|抹茶綠|Matcha|抹茶
+volt|极光绿|極光綠|Aurora|オーロラ
+blueprint|蓝图|藍圖|Blueprint|青写真
+marigold|向日葵|向日葵|Sunflower|向日葵
+claret|勃艮第红|勃艮第紅|Burgundy|ボルドー
+bronze|古铜棕|古銅棕|Bronze|ブロンズ
+berry|莓果紫|莓果紫|Berry|ベリー
+spectrum|光谱紫|光譜紫|Spectrum|スペクトル
+lemon|柠檬黄|檸檬黃|Lemon|レモン
+mint|薄荷青|薄荷青|Mint|ミント
 article|产品介绍|產品介紹|Product demo|製品紹介
 report|季度复盘|季度回顧|Quarterly review|四半期報告
 reportTitle|本季度的产品进展|本季產品進度|Product highlights|今期の進捗

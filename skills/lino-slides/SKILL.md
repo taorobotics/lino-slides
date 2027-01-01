@@ -33,16 +33,39 @@ node "SKILL/scripts/slides.mjs" "talk.md" --check
 node "SKILL/scripts/slides.mjs" "talk.md" --theme iris --out "talk-v1"
 ```
 
-Use `iris` for light slides or `ocean` for dark blue. For business presentations use these examples as outlines. Replace fictional data with supplied facts or explicit placeholders. For a long presentation, plan the full agenda first, draft in sections, then check the combined file against the requested slide count including the cover.
+## Example decks
 
-| Example | Theme | Palette |
-| --- | --- | --- |
-| [30-slide annual review](examples/annual.md) | `garnet` | Warm ivory with garnet and gold |
-| [24-slide company profile](examples/company.md) | `steel` | Silver with steel blue |
-| [100-slide business review](examples/operations.md) | `jade` | Deep green with mint and gold |
-| [Logistics pitch](examples/pitch.md) | `midnight` | Deep violet with lilac and cyan |
-| [Commuting study](examples/research.md) | `atlas` | Pearl gray with navy and blue |
-| [Headphone launch](examples/launch.md) | `amber` | Apricot with brown and orange |
+The 19 Simplified Chinese Markdown examples contain 574 slides, including covers. Pick an outline for the audience and replace simulated data with supplied facts or explicit placeholders. For long decks, plan the agenda first, draft in sections and check the combined slide count.
+
+Run the CLI on an example with its theme ID. You can also choose `iris` for light slides or `ocean` for dark blue. Markdown stores text and notes. To keep a website illustration, use the project JSON exported from the website with its original theme.
+
+```sh
+node "SKILL/scripts/slides.mjs" "SKILL/examples/tender.md" --theme blueprint --out "bid-v1"
+```
+
+| Example | Slides | Theme ID |
+| --- | ---: | --- |
+| [Year in review](examples/annual.md) | 30 | `garnet` |
+| [Performance review](examples/appraisal.md) | 25 | `periwinkle` |
+| [Company gala](examples/gala.md) | 30 | `champagne` |
+| [Annual plan](examples/plan.md) | 25 | `sunrise` |
+| [Company profile](examples/company.md) | 24 | `steel` |
+| [Franchise overview](examples/franchise.md) | 30 | `matcha` |
+| [Fundraising plan](examples/funding.md) | 25 | `volt` |
+| [Project proposal](examples/tender.md) | 50 | `blueprint` |
+| [Investor pitch](examples/pitch.md) | 20 | `midnight` |
+| [Sales review](examples/sales.md) | 25 | `berry` |
+| [Business review](examples/operations.md) | 100 | `jade` |
+| [Field research](examples/research.md) | 20 | `atlas` |
+| [Quarterly review](examples/report.md) | 20 | `mint` |
+| [Product catalog](examples/catalog.md) | 30 | `bronze` |
+| [Brand launch](examples/launch.md) | 20 | `amber` |
+| [Product demo](examples/intro.md) | 20 | `lemon` |
+| [Employee onboarding](examples/onboarding.md) | 40 | `marigold` |
+| [Thesis defense](examples/defense.md) | 20 | `claret` |
+| [Science lesson](examples/light.md) | 20 | `spectrum` |
+
+## Delivery checks
 
 Read reported page warnings. Resolve missing assets, invalid rows and crowding before delivery. Open the HTML when a browser is available, check the densest pages, and confirm the PPTX has the intended number of slides and notes. Report what was actually verified. Return links to slides.pptx, slides.html and deck.json. The source project contains notes and quiz keys. For a student-only request add `--student`, deliver only student.pptx and student.html and check that user-written text does not give away answers.
 

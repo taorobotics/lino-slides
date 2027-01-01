@@ -33,7 +33,36 @@
 
 [![原稿の入力欄、ファイルの読み込み、作例を備えた Lino PPT のトップページ](../assets/home.png)](https://slides.quizwink.com/?lang=ja)
 
-[作例](https://slides.quizwink.com/?lang=ja#examples)から、年次報告（30 枚）、会社紹介（24 枚）、経営分析（100 枚）を開けます。いずれも架空の企業と模擬データを使用し、各ページに発表者ノートがあり、グラフも編集できます。編集画面上部にページ番号を入力して Enter を押すと移動できます。プロジェクト JSON には表紙のイラストも保存されます。
+[作例集](https://slides.quizwink.com/?lang=ja#examples)では用途別に **19 件、計 574 枚** のスライドを選べます。全ページに発表者ノートが付いています。まずは 25 枚の個人業務報告をお試しください。100 枚の経営分析では、編集画面上部のページ番号に `91` と入力して Enter を押すと、決議事項の概要に移動できます。
+
+<details>
+<summary>19 件の作例の枚数・テーマ・Markdown 原稿を見る</summary>
+
+| 分類 | 作例 | 枚数 | テーマ |
+| --- | --- | ---: | --- |
+| 年末・計画 | [年次報告](../skills/lino-slides/examples/annual.md) | 30 | ガーネット |
+| 年末・計画 | [個人業務報告](../skills/lino-slides/examples/appraisal.md) | 25 | 藤色 |
+| 年末・計画 | [社内表彰式](../skills/lino-slides/examples/gala.md) | 30 | シャンパン |
+| 年末・計画 | [年度計画](../skills/lino-slides/examples/plan.md) | 25 | 朝焼け |
+| ビジネス | [会社紹介](../skills/lino-slides/examples/company.md) | 24 | スチール |
+| ビジネス | [加盟案内](../skills/lino-slides/examples/franchise.md) | 30 | 抹茶 |
+| ビジネス | [資金調達計画](../skills/lino-slides/examples/funding.md) | 25 | オーロラ |
+| ビジネス | [入札提案書](../skills/lino-slides/examples/tender.md) | 50 | 青写真 |
+| ビジネス | [事業提案](../skills/lino-slides/examples/pitch.md) | 20 | ミッドナイト |
+| 業績分析 | [営業実績の分析](../skills/lino-slides/examples/sales.md) | 25 | ベリー |
+| 業績分析 | [経営分析](../skills/lino-slides/examples/operations.md) | 100 | 翡翠 |
+| 業績分析 | [調査報告](../skills/lino-slides/examples/research.md) | 20 | アトラス |
+| 業績分析 | [四半期報告](../skills/lino-slides/examples/report.md) | 20 | ミント |
+| ブランド・製品 | [製品カタログ](../skills/lino-slides/examples/catalog.md) | 30 | ブロンズ |
+| ブランド・製品 | [新製品発表](../skills/lino-slides/examples/launch.md) | 20 | アンバー |
+| ブランド・製品 | [製品紹介](../skills/lino-slides/examples/intro.md) | 20 | レモン |
+| 研修・教育 | [新入社員研修](../skills/lino-slides/examples/onboarding.md) | 40 | 向日葵 |
+| 研修・教育 | [卒業研究発表](../skills/lino-slides/examples/defense.md) | 20 | ボルドー |
+| 研修・教育 | [授業](../skills/lino-slides/examples/light.md) | 20 | スペクトル |
+
+表のリンクは簡体字中国語の原稿です。ウェブ版では 4 言語を選べます。ビジネス事例や研究発表の模擬データは実際の資料に差し替えてください。ウェブ版の表紙イラストを保存するにはプロジェクト JSON をダウンロードします。
+
+</details>
 
 `#` は表紙、`##` は新しいスライド、`>` は発表者ノートです。まずは次の 3 枚の教材を試してみましょう。
 
@@ -73,7 +102,7 @@
 
 **AI の利用は任意です。** 右上の [API 設定](https://slides.quizwink.com/?lang=ja#api)でサービスを選び、モデル ID とキーを設定します。カスタムでは OpenAI 互換のベース URL または `/chat/completions` を含む URL が使えます。接続先はブラウザからのクロスオリジンリクエストを許可する必要があります。保存後に「AI 生成」を選択し、テーマを入力して「作成」を押します。1 枚の書き換えにも同じ設定を使います。内容を送信するのは生成・書き換え時のみです。再読み込みで設定は消去されます。
 
-AI 生成では自動または 10・20・24・30・50・100 枚を指定できます。20 枚以上を指定すると、構成を作成してから最大 10 枚ずつ生成します。100 枚では合計 11 回のリクエストとなり、各回で同じサービスに原稿が送信され、利用料がかかる場合があります。枚数や形式に問題があれば、元の下書きを保持します。
+AI 生成では自動または 10・20・24・25・30・40・50・100 枚を指定できます。20 枚以上を指定すると、構成を作成してから最大 10 枚ずつ生成します。100 枚では合計 11 回のリクエストとなり、各回で同じサービスに原稿が送信され、利用料がかかる場合があります。枚数や形式に問題があれば、元の下書きを保持します。
 
 <a name="skill"></a>
 

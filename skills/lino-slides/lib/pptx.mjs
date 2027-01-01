@@ -42,10 +42,12 @@ function sizeFor(text, w, h, maxSize) {
 }
 
 function drawing(slide, colors, locale) {
+  const serif = { 'zh-CN':'SimSun', 'zh-TW':'PMingLiU', 'en-US':'Georgia', 'ja-JP':'Yu Mincho' }
   const text = (value, x, y, w, h, size, opts = {}) => {
     if (!value) return
+    const bookTitle = opts.objectName === 'Title' && colors.style === 'folio'
     slide.addText(value, {
-      x, y, w, h, fontSize: sizeFor(value, w, h, size), fontFace: locale.font,
+      x, y, w, h, fontSize: sizeFor(value, w, h, size), fontFace: bookTitle ? serif[locale.language] : locale.font,
       lang: locale.language, color: colors.ink, align: 'left', valign: 'middle',
       margin: 0, paraSpaceBefore: 0, paraSpaceAfter: 0, wrap: true, fit: 'shrink',
       ...opts,
@@ -64,12 +66,21 @@ function drawing(slide, colors, locale) {
 function illustratedCover({ c, text, rect }, title, body) {
   const x = W * .06, w = W * .39
   // The illustration owns the right side. Reserve separate, editable text boxes on the left.
-  const height = Math.min(3.1, Math.ceil(units(title) / 6) * 1.25)
+  const length = units(title)
+  const short = length <= 8 && !title.includes('\n')
+  const size = short ? Math.min(59, Math.floor(w * 66 / length)) : 59
+  const height = short ? 1.25 : Math.min(3.1, Math.ceil(length / 6) * 1.25)
   const bottom = !body ? (H + height) / 2 : units(body) > 65 ? 3.5 : 4.15
   const y = Math.max(1.05, bottom - height)
-  rect(x, y - .45, .8, .08, c.accent)
-  rect(x + .94, y - .45, .8, .08, c.secondary)
-  text(title, x, y, w, bottom-y, 59, { bold:true, valign:'bottom', objectName:'Title' })
+  if (c.style === 'signal') {
+    for (let k=0; k<3; k++) rect(x + k*.26, y - .45, .18, .18, c.accent)
+  } else if (c.style === 'folio' || c.style === 'stage') {
+    rect(x, y - .45, 1.42, .036, c.accent)
+  } else {
+    rect(x, y - .45, .8, .08, c.accent)
+    rect(x + .94, y - .45, .8, .08, c.secondary)
+  }
+  text(title, x, y, w, bottom-y, size, { bold:true, valign:'bottom', objectName:'Title' })
   text(body, x, bottom+.26, w, H-bottom-.97, 21, { color:c.sub, valign:'top', objectName:'Subtitle' })
 }
 
@@ -97,9 +108,20 @@ function cover({ c, text, disc, line }, title, body) {
 }
 
 function header({ c, text, rect, line }, title, name, page, count) {
-  rect(X, .41, .66, .07, c.accent)
-  text(title, X, .61, WIDTH, 1.06, 34, { bold: true, objectName: 'Title' })
+  let left = X
+  if (c.style === 'stage') {
+    line(W/2-.58, 1.7, 1.16, 0, c.accent, 1.6)
+  } else if (c.style === 'folio') {
+    line(X, 1.7, WIDTH, 0, c.secondary, 1.2)
+  } else if (c.style === 'signal' || c.style === 'studio') {
+    rect(X, .81, .11, .44, c.accent)
+    rect(X, 1.3, .11, .16, c.secondary)
+    left += .30
+  } else rect(X, .41, .66, .07, c.accent)
+  text(title, left, .61, W-X-left, 1.06, 34,
+    { bold: true, objectName: 'Title', align: c.style === 'stage' ? 'center' : 'left' })
   line(X, 6.85, WIDTH, 0, c.line)
+  if (c.style === 'signal') line(X, 6.85, WIDTH * page / count, 0, c.accent, 2)
   text(name, X, 6.95, WIDTH - 1.5, .32, 11, { color: c.sub })
   text(digits(page) + '   /   ' + digits(count), W-X-1.4, 6.94, 1.4, .34, 12,
     { bold: true, align: 'right', color: c.accent })
@@ -135,10 +157,26 @@ function steps(ctx, rows) {
   rows.forEach((row, i) => {
     const x = X + (w + gap) * (i % columns)
     const y = (two ? 1.91 : 2.25) + Math.floor(i / columns) * 2.44
-    line(x, y, w, 0, c.line, 1.6)
-    line(x, y, .50, 0, c.accent, 3.4)
-    text(digits(i + 1), x, y + .09, w, two ? .58 : 1.1, two ? 25 : 42, { color: c.accent, bold: true })
-    text(row, x, y + (two ? .76 : 1.42), w, two ? 1.45 : 2.58, two ? 21 : 23, { valign: 'top' })
+    const inset = c.style === 'studio' ? .19 : 0
+    const align = c.style === 'stage' ? 'center' : 'left'
+    if (c.style === 'studio') {
+      ctx.shape('roundRect', x, y, w, two ? 2.22 : 4, i % 2 ? c.paper : c.tint,
+        { radius:.15, line:{color:c.line, width:.8} })
+    } else {
+      line(x, y, w, 0, c.line, 1.6)
+      if (c.style === 'stage') line(x, y+(two ? 2.2 : 4), w, 0, c.line)
+      else if (c.style !== 'signal') line(x, y, .50, 0, c.accent, 3.4)
+    }
+    if (c.style === 'signal') {
+      const h = two ? .5 : .75
+      ctx.rect(x, y+.12, h*1.4, h, c.accent)
+      text(digits(i+1), x, y+.12, h*1.4, h, two ? 20 : 30, { color:c.onAccent, bold:true, align:'center' })
+    } else {
+      text(digits(i+1), x+inset, y+.09, w-inset*2, two ? .58 : 1.1, two ? 25 : 42,
+        { color:c.accent, bold:true, align })
+    }
+    text(row, x+inset, y+(two ? .76 : 1.42), w-inset*2, two ? 1.34 : 2.46, two ? 21 : 23,
+      { valign:'top', align })
   })
 }
 

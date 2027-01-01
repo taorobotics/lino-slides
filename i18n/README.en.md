@@ -33,7 +33,36 @@ Open [Lino PPT](https://slides.quizwink.com/?lang=en), choose **Local**, paste t
 
 [![Lino PPT home page with an outline field, file import and examples](../assets/home.png)](https://slides.quizwink.com/?lang=en)
 
-Open the [examples](https://slides.quizwink.com/?lang=en#examples) for a 30-slide annual review, a 24-slide company profile or a 100-slide business review. Each uses a fictional business and illustrative data with speaker notes and editable charts. Type a slide number in the editor and press Enter to jump to it. Export the project JSON to keep the cover illustration.
+Filter the [example library](https://slides.quizwink.com/?lang=en#examples) by use case. **19 decks cover 574 slides**, all with speaker notes. Try the 25-slide performance review or open the 100-slide business review. Type `91` in the slide number field and press Enter to jump to the decision summary.
+
+<details>
+<summary>Browse all 19 examples by length and theme</summary>
+
+| Category | Example | Slides | Theme |
+| --- | --- | ---: | --- |
+| Year-end & planning | [Year in review](../skills/lino-slides/examples/annual.md) | 30 | Garnet |
+| Year-end & planning | [Performance review](../skills/lino-slides/examples/appraisal.md) | 25 | Periwinkle |
+| Year-end & planning | [Company gala](../skills/lino-slides/examples/gala.md) | 30 | Champagne |
+| Year-end & planning | [Annual plan](../skills/lino-slides/examples/plan.md) | 25 | Sunrise |
+| Business | [Company profile](../skills/lino-slides/examples/company.md) | 24 | Steel |
+| Business | [Franchise overview](../skills/lino-slides/examples/franchise.md) | 30 | Matcha |
+| Business | [Fundraising plan](../skills/lino-slides/examples/funding.md) | 25 | Aurora |
+| Business | [Project proposal](../skills/lino-slides/examples/tender.md) | 50 | Blueprint |
+| Business | [Investor pitch](../skills/lino-slides/examples/pitch.md) | 20 | Midnight |
+| Performance | [Sales review](../skills/lino-slides/examples/sales.md) | 25 | Berry |
+| Performance | [Business review](../skills/lino-slides/examples/operations.md) | 100 | Jade |
+| Performance | [Field research](../skills/lino-slides/examples/research.md) | 20 | Atlas |
+| Performance | [Quarterly review](../skills/lino-slides/examples/report.md) | 20 | Mint |
+| Products | [Product catalog](../skills/lino-slides/examples/catalog.md) | 30 | Bronze |
+| Products | [Brand launch](../skills/lino-slides/examples/launch.md) | 20 | Amber |
+| Products | [Product demo](../skills/lino-slides/examples/intro.md) | 20 | Lemon |
+| Learning | [Employee onboarding](../skills/lino-slides/examples/onboarding.md) | 40 | Sunflower |
+| Learning | [Thesis defense](../skills/lino-slides/examples/defense.md) | 20 | Burgundy |
+| Learning | [Science lesson](../skills/lino-slides/examples/light.md) | 20 | Spectrum |
+
+The links open the Simplified Chinese Markdown files. The website offers four languages. Replace simulated business and research figures with your own data. Download the project JSON to keep the website’s cover artwork.
+
+</details>
 
 Start the cover with `#`, each new slide with `##` and speaker notes with `>`. Try this three-slide lesson.
 
@@ -73,7 +102,7 @@ Back in the editor, try switching themes, changing a list to numbered steps or u
 
 **Optional AI features.** Open [Set up API](https://slides.quizwink.com/?lang=en#api), choose a provider and enter your model ID and key. Custom providers accept an OpenAI-compatible base URL or a full `/chat/completions` endpoint and must allow browser cross-origin requests. Save, select **AI writer**, enter a topic and choose **Create slides**. Single-slide rewrites use the same settings. Only generation and rewrite requests send content. Reloading the page clears the settings.
 
-Choose Auto or 10, 20, 24, 30, 50 or 100 slides. For a target of 20 or more, the AI plans an outline and writes up to 10 slides per batch. A 100-slide deck takes 11 requests to your provider. Each batch resends the source material and may incur charges. If the model returns an unexpected format or slide count, the original draft is preserved.
+Choose Auto or 10, 20, 24, 25, 30, 40, 50 or 100 slides. For a target of 20 or more, the AI plans an outline and writes up to 10 slides per batch. A 100-slide deck takes 11 requests to your provider. Each batch resends the source material and may incur charges. If the model returns an unexpected format or slide count, the original draft is preserved.
 
 <a name="skill"></a>
 

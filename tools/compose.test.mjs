@@ -30,7 +30,7 @@ test('auto and ten-slide modes make one request with unmodified source text', as
 })
 
 test('long decks use one outline and sequential batches of at most ten pages', async () => {
-  for (const count of [20, 24, 30, 50, 100]) {
+  for (const count of [20, 24, 25, 30, 40, 50, 100]) {
     const events = []
     let request = 0
     const result = await composeDeck({

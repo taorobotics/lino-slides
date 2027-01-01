@@ -33,7 +33,36 @@
 
 [![Lino PPT 首頁，可貼上講稿、匯入檔案或開啟範例](../assets/home.png)](https://slides.quizwink.com/?lang=zh-Hant)
 
-在[範例庫](https://slides.quizwink.com/?lang=zh-Hant#examples)開啟 30 頁年終總結、24 頁公司介紹或 100 頁集團經營分析。案例以虛構企業和模擬資料示範，附逐頁講稿與可編輯圖表。在編輯區上方輸入頁碼並按 Enter 即可跳頁。匯出專案 JSON 可保留封面插圖。
+開啟[範例庫](https://slides.quizwink.com/?lang=zh-Hant#examples)依情境篩選。**19 套簡報共 574 頁**，每頁都有講者備註。可以先試 25 頁的個人述職，或開啟 100 頁的集團經營分析，在編輯區上方輸入 `91` 並按 Enter，直接看決策摘要。
+
+<details>
+<summary>檢視 19 套範例的頁數、主題與 Markdown 原稿</summary>
+
+| 分類 | 範例 | 頁數 | 主題 |
+| --- | --- | ---: | --- |
+| 年終與計畫 | [年終工作總結](../skills/lino-slides/examples/annual.md) | 30 | 緋紅金 |
+| 年終與計畫 | [個人年終述職報告](../skills/lino-slides/examples/appraisal.md) | 25 | 霧藍 |
+| 年終與計畫 | [公司年會盛典](../skills/lino-slides/examples/gala.md) | 30 | 香檳金 |
+| 年終與計畫 | [新年度工作計畫](../skills/lino-slides/examples/plan.md) | 25 | 朝霞紅 |
+| 商務提案 | [公司介紹](../skills/lino-slides/examples/company.md) | 24 | 鈦銀藍 |
+| 商務提案 | [招商加盟介紹](../skills/lino-slides/examples/franchise.md) | 30 | 抹茶綠 |
+| 商務提案 | [融資商業計畫書](../skills/lino-slides/examples/funding.md) | 25 | 極光綠 |
+| 商務提案 | [專案投標方案](../skills/lino-slides/examples/tender.md) | 50 | 藍圖 |
+| 商務提案 | [商業提案](../skills/lino-slides/examples/pitch.md) | 20 | 星夜紫 |
+| 經營回顧 | [銷售業績回顧](../skills/lino-slides/examples/sales.md) | 25 | 莓果紫 |
+| 經營回顧 | [集團經營分析](../skills/lino-slides/examples/operations.md) | 100 | 翡翠綠 |
+| 經營回顧 | [產業研究](../skills/lino-slides/examples/research.md) | 20 | 圖譜藍 |
+| 經營回顧 | [季度回顧](../skills/lino-slides/examples/report.md) | 20 | 薄荷青 |
+| 品牌與產品 | [企業產品型錄](../skills/lino-slides/examples/catalog.md) | 30 | 古銅棕 |
+| 品牌與產品 | [品牌發表](../skills/lino-slides/examples/launch.md) | 20 | 琥珀橙 |
+| 品牌與產品 | [產品介紹](../skills/lino-slides/examples/intro.md) | 20 | 檸檬黃 |
+| 培訓與教學 | [員工入職培訓](../skills/lino-slides/examples/onboarding.md) | 40 | 向日葵 |
+| 培訓與教學 | [畢業論文答辯](../skills/lino-slides/examples/defense.md) | 20 | 勃艮第紅 |
+| 培訓與教學 | [互動課堂](../skills/lino-slides/examples/light.md) | 20 | 光譜紫 |
+
+表格連結指向簡體中文原稿，網頁版可切換四種語言。商務案例和答辯中的模擬資料僅供示範，請換成自己的資料。下載專案 JSON 可保留網站封面插圖。
+
+</details>
 
 用 `#` 寫封面，`##` 新增一頁，`>` 寫演講備註。試試這三頁教材。
 
@@ -73,7 +102,7 @@
 
 **視需要使用 AI。** 在右上角[設定 API](https://slides.quizwink.com/?lang=zh-Hant#api)，選擇服務商，確認模型 ID 並輸入金鑰。自訂介面可填入支援 OpenAI 的 Base URL 或完整的 `/chat/completions` 網址。服務須允許瀏覽器跨來源請求。儲存後選擇「AI 產生」，輸入主題並按「產生 PPT」。單頁改寫沿用相同設定。只有產生和改寫時會傳送相關內容，重新整理頁面即清除設定。
 
-AI 產生可選自動或 10、20、24、30、50、100 頁。選擇 20 頁以上時會先擬大綱，每批最多 10 頁。100 頁共 11 次請求，每批都會將原始資料傳送給同一服務商，依服務商規定計費。若模型回傳頁數或格式錯誤，原稿會保留。
+AI 產生可選自動或 10、20、24、25、30、40、50、100 頁。選擇 20 頁以上時會先擬大綱，每批最多 10 頁。100 頁共 11 次請求，每批都會將原始資料傳送給同一服務商，依服務商規定計費。若模型回傳頁數或格式錯誤，原稿會保留。
 
 <a name="skill"></a>
 

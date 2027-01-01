@@ -2,12 +2,13 @@ import { frameFonts, styleFrame } from './frame-fonts.js'
 import './style.css'
 import './api.css'
 import { providers, connection, requestChat } from './api.js'
-import { composeDeck } from './compose.js'
+import { composeDeck, slideCounts } from './compose.js'
 import './partners.css'
 import { watchStrip } from './viewport.js'
 import { langs, t, pick, lang } from './i18n'
-import { examples, openSample, sample } from './samples'
+import { categories, examples, openSample } from './samples'
 import {
+  artThemes,
   normalize,
   newSlide,
   uid,
@@ -84,6 +85,7 @@ let undo = [],
   deck,
   selected = 0,
   engine = 'local',
+  category = 'all',
   targetCount = 0,
   input = '',
   saveTimer,
@@ -183,10 +185,25 @@ function openSkill() {
 }
 function lengthPicker() {
   return `<div class="length-picker"><label>${t('targetCount')}
-    <select id="targetCount">${[0,10,20,24,30,50,100].map(n =>
+    <select id="targetCount">${slideCounts.map(n =>
       `<option value="${n}" ${n === targetCount ? 'selected' : ''}>${n ? n + ' ' + t('slide') : t('autoCount')}</option>`
     ).join('')}</select></label>
     <small role="status" id="batchInfo"></small></div>`
+}
+function gallery() {
+  const filtered = examples.filter(item => category === 'all' || item.category === category)
+  $('#total').textContent = t('sampleCount').replace('{n}', filtered.length)
+  for (const tab of document.querySelectorAll('.filters button')) {
+    tab.setAttribute('aria-pressed', String(tab.dataset.do === 'filter:' + category))
+  }
+  $('.cards').innerHTML = filtered.map(({ i, title, label, art, style, count, ink, accent, theme }) =>
+    `<button data-do="demo:${i}" class="sample">
+      <div class="tile ${theme}" data-look="${style || ''}" style="color:#${ink};--tile-accent:#${accent}">
+        <img alt="" src="./${art}.svg">
+        <span>${esc(title)}</span>
+      </div>
+      <div class="detail"><strong>${esc(label)}</strong><small>${count} ${t('slide')}</small></div>
+    </button>`).join('')
 }
 function home() {
   watchStrip(null)
@@ -211,18 +228,13 @@ function home() {
   <div class="showroom"><button data-do="demo:${lead.i}" class="stack" title="${t('try')}"><span class="face"><span class="kicker"><i></i>2026　/　2027</span><strong>${esc(lead.title)}</strong><small>01　/　${lead.count}</small></span></button>
   <div class="showbar">${btn('demo:' + lead.i, t('try'), Play, 'try')}<i></i>${lead.label}　·　${lead.count} ${t('slide')}</div></div>
   </div></section>
-  <section class="shell below" id="examples"><div class="sectionbar"><h2>${t('example')}</h2></div>
-  <div class="cards">${examples.map(({ i, title, label, art, theme, count }) =>
-    `<button data-do="demo:${i}" class="sample">
-      <div class="tile tile${i}${theme ? ' ' + theme : ''}">
-        ${art ? `<img alt="" src="./${art}.svg">` : ''}
-        <span>${esc(title)}</span>
-        ${i === 2 ? '<div class="tileart bars"><u></u><u></u><u></u><u></u></div>' : ''}
-      </div>
-      <div class="detail"><strong>${esc(label)}</strong><small>${count} ${t('slide')}</small></div>
-    </button>`).join('')}</div>
+  <section class="shell below" id="examples"><div class="sectionbar"><h2>${t('example')}</h2><small id="total" role="status"></small></div>
+  <div class="filters" role="group" aria-label="${t('byUse')}">${Object.entries(categories)
+    .map(([key, label]) => btn('filter:' + key, label, null, '', 'aria-controls="gallery"')).join('')}</div>
+  <div class="cards" id="gallery"></div>
   ${sponsors}
   <footer>${link('https://quizwink.com/', 'Quizwink')} · Lino PPT　 ${link(gh, 'GitHub')} ${btn('skill', t('install'), SquareTerminal)}</footer></section></main>`
+  gallery()
   $('#raw').oninput = (e) => (input = e.target.value)
   if (engine === 'ai') {
     const select = $('#targetCount')
@@ -305,7 +317,7 @@ function options(list, key, name) {
     `<span>${t(key)}</span>`,
     list
       .map((k) => {
-        const mark = name === 'theme' ? `<i class="swatch ${k}"></i>` : icon(layoutIcons[k], 17)
+        const mark = name === 'theme' ? `<i class="swatch ${k}" style="background:#${artThemes[k]?.accent || (k === 'iris' ? '5945DA' : '0C2140')}"></i>` : icon(layoutIcons[k], 17)
         const label = `${mark}<span>${t(k)}</span>${k === key ? icon(Check, 16) : ''}`
         return btn(name + ':' + k, label, null, '', 'aria-pressed="' + (key === k) + '"')
       })
@@ -764,7 +776,7 @@ async function exec(action) {
     return
   }
   if (a === 'resume') {
-    if (!deck) load(sample(0))
+    if (!deck) return exec('demo:0')
     else {
       studio()
       persist()
@@ -786,6 +798,11 @@ async function exec(action) {
     }
     if (engine === 'ai') return generateAI()
     if (allowReplace()) load(parseMarkdown(input))
+    return
+  }
+  if (a === 'filter') {
+    category = v
+    gallery()
     return
   }
   if (a === 'demo') {

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs>
+<linearGradient id="base" x2="0.92" y2=".55"><stop offset="0" stop-color="#fff9f1"/><stop offset="0.5" stop-color="#ffe9dd"/><stop offset="1" stop-color="#ffbaa3"/></linearGradient>
+<linearGradient id="hill1" x2="0" y2="1"><stop offset="0" stop-color="#fee6ce"/><stop offset="0.5" stop-color="#e97560"/><stop offset="1" stop-color="#ec6b57"/></linearGradient><linearGradient id="hill2" x2="0" y2="1"><stop offset="0" stop-color="#e76953"/><stop offset="0.5" stop-color="#bd3b49"/><stop offset="1" stop-color="#592341"/></linearGradient><linearGradient id="hill3" x2="0" y2="1"><stop offset="0" stop-color="#a23141"/><stop offset="0.5" stop-color="#581f42"/><stop offset="1" stop-color="#331935"/></linearGradient><linearGradient id="sun" x2="0" y2="1"><stop offset="0" stop-color="#fff7ce"/><stop offset="0.5" stop-color="#ffb144"/><stop offset="1" stop-color="#fe643c"/></linearGradient><linearGradient id="flag" x2="0.92" y2=".55"><stop offset="0" stop-color="#d32745"/><stop offset="1" stop-color="#ff511d"/></linearGradient><radialGradient id="light"><stop stop-color="#fffebd"/><stop offset="1" stop-color="#fffebd" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1600" height="900" fill="url(#base)"/>
+<circle cx="1220" cy="409" r="438" fill="url(#light)"/><circle cx="1220" cy="409" r="278" fill="url(#sun)"/>
+<g fill="none" stroke="#fff" opacity=".72"><circle cx="1220" cy="409" r="290"/>
+<circle cx="1220" cy="409" r="309"/>
+<circle cx="1220" cy="409" r="328"/>
+<circle cx="1220" cy="409" r="347"/></g>
+<path d="M492 900L867 554 956 598 1090 402 1280 664 1438 289 1647 578V932Z" fill="url(#hill1)"/>
+<path d="M102 929L768 719 873 668 1246 276 1584 538 1724 730V980Z" fill="url(#hill2)"/>
+<path d="M1246 276L1120 546 1112 478 969 659 1047 487Z" fill="#ffe7af"/>
+<path d="M1246 276L1305 449 1456 501 1373 427 1412 446Z" fill="#ffd6a2"/>
+<path d="M433 936L1160 615 1272 638 1690 414V956Z" fill="url(#hill3)"/>
+<path d="M792 934Q1185 784 1100 763T1227 660Q1348 617 1226 565T1245 281" fill="none" stroke="#ef995d" stroke-width="6" stroke-dasharray="16 13"/>
+<path d="M1246 282V119" stroke="#6b1831" stroke-width="6"/><path d="M1246 119Q1305 88 1366 127T1490 132Q1420 234 1346 195T1246 200Z" fill="url(#flag)"/>
+<g stroke="#993436" stroke-width="4" fill="none"><path d="M805 309Q839 305 848 331Q861 307 903 314M910 224Q939 222 945 241Q952 224 980 224M1527 320Q1544 311 1555 330Q1566 311 1586 315"/></g>
+</svg>
