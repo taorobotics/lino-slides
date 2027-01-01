@@ -11,14 +11,14 @@ open|打开项目|開啟專案|Open project|開く
 studio|进入工作台|進入工作區|Open studio|編集画面
 resume|继续编辑|繼續編輯|Resume|編集を再開
 head|从一份讲稿，|從一份講稿，|From notes|原稿から、
-headline|到一场演示。|到一場簡報。|to slides.|スライドへ。
+headline|到一套 PPT。|到一份 PPT。|to slides.|スライドへ。
 lead|自动排版，导出可编辑的 PPTX 和离线互动网页。|自動排版，匯出可編輯的 PPTX 和離線互動網頁。|Create editable PowerPoint files and interactive offline slides.|自動でレイアウト。編集可能な PPTX とオフラインで使える HTML に。
 placeholder|粘贴讲稿或 Markdown 大纲，用 ## 分页…|貼上講稿或 Markdown 大綱，用 ## 分頁…|Paste notes or Markdown. Use ## to start a page…|原稿や Markdown を貼り付けてください。## で改ページ
 aiPlaceholder|描述主题、听众、时长，或粘贴资料…|描述主題、聽眾、時長，或貼上資料…|Describe a topic, audience and duration, or paste material…|テーマや対象、時間または資料を入力…
 import|导入文件|匯入檔案|Import|読み込み
 local|本地排版|本機排版|Local|自動整形
 ai|AI 生成|AI 產生|AI writer|AI 生成
-generate|生成演示|產生簡報|Create slides|作成
+generate|生成 PPT|產生 PPT|Create slides|作成
 optics|光的折射|光的折射|Light refraction|光の屈折
 sky|互动课堂|互動課堂|Science lesson|授業
 try|打开示例|開啟範例|Try example|作例を開く
@@ -34,7 +34,7 @@ shopPitch|开通或续费 ChatGPT、Claude、Gemini 会员。|開通或續訂 Ch
 apiCTA|查看接入方式|查看串接方式|Explore the API|接続方法を見る
 shopCTA|查看会员套餐|查看會員方案|View plans|プランを見る
 api|AI API 中转站|AI API 中轉站|AI API Gateway|AI API ゲートウェイ
-install|安装 Skill|安裝 Skill|Install Skill|Skill を導入
+install|安装 PPT 制作 Skill|安裝 PPT 製作 Skill|Install Skill|Skill を導入
 copy|复制提示词|複製提示詞|Copy prompt|コピー
 copied|已复制|已複製|Copied|コピーしました
 skillInfo|复制给能安装 Skill、运行 Node.js 的 AI 助手。|複製給能安裝 Skill、執行 Node.js 的 AI 助手。|Send this to an assistant with Skill support and Node.js access.|Skill を導入でき Node.js が使える AI に送ります。

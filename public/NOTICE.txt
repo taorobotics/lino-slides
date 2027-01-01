@@ -1,4 +1,4 @@
-Lino Slides — distribution notices
+Lino PPT — distribution notices
 
 The original project code is MIT licensed. Manrope and Noto fonts carry the included OFL files in fonts/. GitHub logo is the GitHub brand mark.
 

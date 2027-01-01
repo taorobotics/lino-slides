@@ -72,7 +72,7 @@ const btn = (action, label, ico, cls = '', attrs = '') =>
 const tool = (act, title, ico, cls = 'icon') =>
   btn(act, '', ico, cls, `title="${t(title)}" aria-label="${t(title)}"`)
 const gh = 'https://github.com/taorobotics/lino-slides'
-const logo = `<button class="brand" data-do="home"><img width="40" height="40" src="./mark.svg" alt="">Lino Slides</button>`
+const logo = `<button class="brand" data-do="home"><img width="40" height="40" src="./mark.svg" alt="">Lino PPT</button>`
 let undo = [],
   redo = [],
   deck,
@@ -146,10 +146,10 @@ const sponsors = `<aside class="partners" id="sponsors" aria-labelledby="partner
 function installPrompt(id, buttonClass) {
   const install =
     pick(
-      '请为当前 AI 助手安装 lino-slides Skill。',
-      '請為目前 AI 助手安裝 lino-slides Skill。',
-      'Install the lino-slides Skill for this assistant.',
-      'この AI に lino-slides Skill を導入してください。',
+      '请为当前 AI 助手安装 Lino PPT 技能（lino-slides）。',
+      '請為目前 AI 助手安裝 Lino PPT 技能（lino-slides）。',
+      'Install the Lino PPT Skill (lino-slides) for this assistant.',
+      'この AI に Lino PPT スキル（lino-slides）を導入してください。',
     ) +
     '\n' +
     gh +
@@ -164,10 +164,10 @@ function installPrompt(id, buttonClass) {
 }
 function openSkill() {
   const example = pick(
-    '用 Lino Slides 把我给的文章做成 5 分钟产品分享，保留引用，逐页写讲稿，交付可编辑 PPTX、离线互动网页和项目文件。',
-    '請用 Lino Slides 把文章做成五分鐘的產品介紹，提供逐頁講稿、PPTX、互動網頁和專案檔。',
-    'Use Lino Slides to turn my article into a five-minute product talk with notes, PPTX, offline HTML and project files.',
-    'Lino Slides で記事を 5 分間の製品紹介にまとめ、ノート付き PPTX、HTML、プロジェクトを作成してください。',
+    '用 Lino PPT 把我给的文章做成 5 分钟产品分享，保留引用，逐页写讲稿，交付可编辑 PPTX、离线互动网页和项目文件。',
+    '請用 Lino PPT 把文章做成五分鐘的產品介紹，提供逐頁講稿、PPTX、互動網頁和專案檔。',
+    'Use Lino PPT to turn my article into a five-minute product talk with notes, PPTX, offline HTML and project files.',
+    'Lino PPT で記事を 5 分間の製品紹介にまとめ、ノート付き PPTX、HTML、プロジェクトを作成してください。',
   )
   dialog(
     `<h2>${t('install')}</h2><p>${t('skillInfo')}</p>${installPrompt('installation', 'primary')}<h3>${t('examplePrompt')}</h3><div class="prompt" id="example">${example}</div>${btn('copy:example', t('copy'), Copy, 'soft')}<div class="footlinks"><a href="./lino-slides.zip" download>${t('download')}</a>${link(gh + '/tree/main/skills/lino-slides', 'GitHub')}</div>`,
@@ -176,7 +176,7 @@ function openSkill() {
 function home() {
   watchStrip(null)
   const gap = lang === 'en' ? ' ' : ''
-  document.title = 'Lino Slides · ' + t('head') + gap + t('headline')
+  document.title = lang === 'zh-CN' ? 'Lino PPT - 免费在线 PPT 制作工具' : 'Lino PPT · ' + t('head') + gap + t('headline')
   document.body.className = ''
   app.innerHTML = `<header class="header"><div class="shell topbar">${logo}<nav><a href="#examples">${t('templates')}</a>${btn('skill', 'AI Skill', SquareTerminal)}<a href="#sponsors">${t('sponsor')}</a>${link('https://quizwink.com/?lang=' + lang, t('site'))}</nav><div class="right">${locale}${link(gh, '<img width="23" height="23" alt="GitHub" src="./github.svg">', 'git')}${btn('resume', deck ? t('resume') : t('studio'), PanelsTopLeft, 'dark')}</div></div></header>
   <main><section class="mast"><div class="shell hero"><div class="editorStart">
@@ -197,7 +197,7 @@ function home() {
   <section class="shell below" id="examples"><div class="sectionbar"><h2>${t('example')}</h2></div>
   <div class="cards">${examples.map(({ i, title, label }) => `<button data-do="demo:${i}" class="sample"><div class="tile tile${i}"><span>${title}</span>${i === 1 ? '<div class="tileart pen">' + icon(Clipboard, 78) + '</div>' : i === 2 ? '<div class="tileart bars"><u></u><u></u><u></u><u></u></div>' : ''}</div><div class="detail"><strong>${label}</strong><small>${sample(i).slides.length} ${t('slide')}</small></div></button>`).join('')}</div>
   ${sponsors}
-  <footer>${link('https://quizwink.com/', 'Quizwink')} · Lino Slides　 ${link(gh, 'GitHub')} ${btn('skill', t('install'), SquareTerminal)}</footer></section></main>`
+  <footer>${link('https://quizwink.com/', 'Quizwink')} · Lino PPT　 ${link(gh, 'GitHub')} ${btn('skill', t('install'), SquareTerminal)}</footer></section></main>`
   $('#raw').oninput = (e) => (input = e.target.value)
 }
 function allowReplace() {
@@ -288,7 +288,7 @@ function studio() {
     locked = p.locked ? ' disabled' : ''
   if (!document.body.classList.contains('working')) window.scrollTo(0, 0)
   document.body.className = 'working'
-  document.title = deck.title + ' · Lino Slides'
+  document.title = deck.title + ' · Lino PPT'
   app.innerHTML = `<header class="studiohead">${tool('home', 'back', ChevronLeft)}${logo}<input id="projectTitle" maxlength="100" aria-label="${t('title')}" value="${esc(deck.title)}"><span id="state" role="status"></span>
  ${btn('undo', '', Undo2, 'icon', `id="undo" aria-label="${t('undo')}" ${undo.length ? '' : 'disabled'}`)}${btn('redo', '', Redo2, 'icon', `id="redo" aria-label="${t('redo')}" ${redo.length ? '' : 'disabled'}`)}
  ${btn('play', t('play'), Play, 'soft')}${dropdown(
@@ -328,7 +328,7 @@ function studio() {
       remember(field)
       if (field === 'projectTitle') {
         deck.title = e.target.value
-        document.title = deck.title + ' · Lino Slides'
+        document.title = deck.title + ' · Lino PPT'
       } else {
         p[field] = e.target.value
         $('.thumb.active b').textContent = p.title || t('new')
@@ -474,7 +474,7 @@ async function output(kind) {
     )
   }
   dialog(
-    '<iframe id="show" sandbox="allow-scripts allow-modals" allowfullscreen title="Lino Slides"></iframe>',
+    '<iframe id="show" sandbox="allow-scripts allow-modals" allowfullscreen title="Lino PPT"></iframe>',
     'show',
   )
   const view = $('#show')

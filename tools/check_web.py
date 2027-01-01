@@ -225,9 +225,13 @@ class WebTests(AiImportCases, unittest.TestCase):
     def test_skill_prompt_and_package(self):
         p = self.page
         p.context.grant_permissions(["clipboard-read", "clipboard-write"])
+        expect(p.locator(".topbar .brand")).to_have_text("Lino PPT")
+        expect(p.locator('[data-do="create"]')).to_have_text("生成 PPT")
+        self.assertIn("Lino PPT", p.title())
         inline = p.locator(".composer + .skill-install #inline-installation")
         expect(inline).to_be_visible()
         prompt = inline.text_content()
+        self.assertIn("Lino PPT", prompt)
         self.assertIn("taorobotics/lino-slides/tree/main/skills/lino-slides", prompt)
         self.click("copy:inline-installation")
         expect(p.locator('[data-do="copy:inline-installation"]')).to_have_text("已复制")

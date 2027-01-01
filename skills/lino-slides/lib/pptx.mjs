@@ -265,7 +265,7 @@ export async function makePptx(deck) {
   const locale = Object.hasOwn(locales, deck.lang) ? locales[deck.lang] : locales['zh-CN']
   const pptx = new PptxGenJS()
   pptx.layout = 'LAYOUT_WIDE'
-  pptx.author = 'Lino Slides'
+  pptx.author = 'Lino PPT'
   pptx.title = clean(deck.title)
   pptx.theme = { headFontFace: locale.font, bodyFontFace: locale.font, lang: locale.language }
   const colors = deck.theme === 'ocean' ? palettes.ocean : palettes.iris

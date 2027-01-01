@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://slides.quizwink.com/?lang=en"><img src="../assets/cover.svg" width="1200" alt="Lino Slides · Editable PowerPoint and offline interactive slides"></a>
+  <a href="https://slides.quizwink.com/?lang=en"><img src="../assets/cover.svg" width="1200" alt="Lino PPT · Editable PowerPoint and offline interactive slides"></a>
 </p>
 
 <p align="center"><a href="../README.md">简体中文</a> · <a href="../i18n/README.zh-Hant.md">繁體中文</a> · <strong>English</strong> · <a href="../i18n/README.ja.md">日本語</a></p>
@@ -8,7 +8,7 @@
   <a href="https://slides.quizwink.com/?lang=en"><strong>Create slides</strong></a>　·　<a href="https://slides.quizwink.com/?lang=en#skill">Install Skill</a>　·　<a href="https://quizwink.com/?lang=en">Open-source tools</a>
 </p>
 
-**Lino Slides** turns one script into two versions of a presentation. Send your team a PowerPoint deck with editable text and charts. Take a single HTML file to class and let students change the angle of a light ray, switch materials and answer a quiz, even without an internet connection.
+**Lino PPT** turns one script into two versions of a presentation. Send your team a PowerPoint deck with editable text and charts. Take a single HTML file to class and let students change the angle of a light ray, switch materials and answer a quiz, even without an internet connection.
 
 <h3 align="center"><img src="../assets/sponsors/rule-left.svg" width="58" alt="">&ensp;Sponsors&ensp;<img src="../assets/sponsors/rule-right.svg" width="58" alt=""></h3>
 
@@ -29,9 +29,9 @@
 
 ## 01　Make your first deck
 
-Open [Lino Slides](https://slides.quizwink.com/?lang=en), choose **Local**, paste the outline below and select **Create slides**. Local formatting works without an account or API key. You can also import Markdown, plain text, a DOCX file or a Lino Slides JSON project. The DOCX importer reads paragraph text and recognizes some heading styles.
+Open [Lino PPT](https://slides.quizwink.com/?lang=en), choose **Local**, paste the outline below and select **Create slides**. Local formatting works without an account or API key. You can also import Markdown, plain text, a DOCX file or a Lino PPT JSON project. The DOCX importer reads paragraph text and recognizes some heading styles.
 
-[![Lino Slides home page with an outline field, file import and examples](../assets/home.png)](https://slides.quizwink.com/?lang=en)
+[![Lino PPT home page with an outline field, file import and examples](../assets/home.png)](https://slides.quizwink.com/?lang=en)
 
 Start the cover with `#`, each new slide with `##` and speaker notes with `>`. Try this three-slide lesson.
 
@@ -80,7 +80,7 @@ Send these prompts in order to an assistant that can install Skills, access GitH
 ### Installation prompt
 
 ```text
-Install the lino-slides Skill for this assistant.
+Install the Lino PPT Skill (lino-slides) for this assistant.
 https://github.com/taorobotics/lino-slides/tree/main/skills/lino-slides
 Preserve local edits. Follow SKILL.md to set up dependencies.
 Render a bundled example to PPTX and interactive HTML. Verify the files and report the result.
@@ -89,7 +89,7 @@ Render a bundled example to PPTX and interactive HTML. Verify the files and repo
 ### Try it
 
 ```text
-Use Lino Slides to prepare a five-minute lesson on light refraction for eighth graders.
+Use Lino PPT to prepare a five-minute lesson on light refraction for eighth graders.
 Begin with a straw in a glass of water. Add an experiment that switches between water and glass.
 Finish with one multiple-choice question. Write speaker notes for every slide and check the layout.
 Deliver editable PPTX, offline interactive HTML and the project JSON.

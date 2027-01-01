@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://slides.quizwink.com/?lang=ja"><img src="../assets/cover.svg" width="1200" alt="Lino Slides · 編集できる PowerPoint とオフラインで使えるスライド"></a>
+  <a href="https://slides.quizwink.com/?lang=ja"><img src="../assets/cover.svg" width="1200" alt="Lino PPT · 編集できる PowerPoint とオフラインで使えるスライド"></a>
 </p>
 
 <p align="center"><a href="../README.md">简体中文</a> · <a href="../i18n/README.zh-Hant.md">繁體中文</a> · <a href="../i18n/README.en.md">English</a> · <strong>日本語</strong></p>
@@ -8,7 +8,7 @@
   <a href="https://slides.quizwink.com/?lang=ja"><strong>スライドを作る</strong></a>　·　<a href="https://slides.quizwink.com/?lang=ja#skill">Skill を導入</a>　·　<a href="https://quizwink.com/?lang=ja">ツール集</a>
 </p>
 
-**Lino Slides** では、ひとつの原稿から 2 種類のスライドを作成できます。同僚と原稿を練るときは、PowerPoint で文字やグラフを修正できる PPTX が便利です。授業には HTML を持っていきましょう。ネットにつながらない教室でも光の入射角を変えたり、クイズに答えたりできます。
+**Lino PPT** では、ひとつの原稿から 2 種類のスライドを作成できます。同僚と原稿を練るときは、PowerPoint で文字やグラフを修正できる PPTX が便利です。授業には HTML を持っていきましょう。ネットにつながらない教室でも光の入射角を変えたり、クイズに答えたりできます。
 
 <h3 align="center"><img src="../assets/sponsors/rule-left.svg" width="58" alt="">&ensp;スポンサー&ensp;<img src="../assets/sponsors/rule-right.svg" width="58" alt=""></h3>
 
@@ -29,9 +29,9 @@
 
 ## 01　最初のスライドを作る
 
-[トップページ](https://slides.quizwink.com/?lang=ja)で「自動整形」を選び、下の原稿を貼り付けて「作成」を押します。ログインも API キーも不要です。Markdown、テキスト、DOCX、Lino Slides のプロジェクト JSON も読み込めます。DOCX からは段落のテキストを抽出し、一部の見出しスタイルを認識します。
+[トップページ](https://slides.quizwink.com/?lang=ja)で「自動整形」を選び、下の原稿を貼り付けて「作成」を押します。ログインも API キーも不要です。Markdown、テキスト、DOCX、Lino PPT のプロジェクト JSON も読み込めます。DOCX からは段落のテキストを抽出し、一部の見出しスタイルを認識します。
 
-[![原稿の入力欄、ファイルの読み込み、作例を備えた Lino Slides のトップページ](../assets/home.png)](https://slides.quizwink.com/?lang=ja)
+[![原稿の入力欄、ファイルの読み込み、作例を備えた Lino PPT のトップページ](../assets/home.png)](https://slides.quizwink.com/?lang=ja)
 
 `#` は表紙、`##` は新しいスライド、`>` は発表者ノートです。まずは次の 3 枚の教材を試してみましょう。
 
@@ -80,7 +80,7 @@ Skill を導入でき、GitHub にアクセスして Node.js を実行できる 
 ### 導入用プロンプト
 
 ```text
-この AI アシスタントに lino-slides Skill を導入してください。
+この AI アシスタントに Lino PPT スキル（lino-slides）を導入してください。
 https://github.com/taorobotics/lino-slides/tree/main/skills/lino-slides
 既存の変更を保ち、SKILL.md に従って依存関係を設定してください。
 付属の作例から PPTX とインタラクティブな HTML を生成し、ファイルを検証して結果を教えてください。
@@ -89,7 +89,7 @@ https://github.com/taorobotics/lino-slides/tree/main/skills/lino-slides
 ### お試しプロンプト
 
 ```text
-Lino Slides で中学生向けに「光の屈折」を 5 分で説明する教材を作ってください。
+Lino PPT で中学生向けに「光の屈折」を 5 分で説明する教材を作ってください。
 水に入れたストローの話から始め、水とガラスを切り替える実験を入れ、最後に選択問題を 1 問出します。
 各ページに発表者ノートを書き、レイアウトを確認してください。
 編集可能な PPTX、オフラインで操作できる HTML、プロジェクト JSON を納品してください。

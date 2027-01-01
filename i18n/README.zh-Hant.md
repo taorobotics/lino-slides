@@ -1,14 +1,14 @@
 <p align="center">
-  <a href="https://slides.quizwink.com/?lang=zh-Hant"><img src="../assets/cover.svg" width="1200" alt="Lino Slides · 可編輯的 PPTX 與離線互動網頁"></a>
+  <a href="https://slides.quizwink.com/?lang=zh-Hant"><img src="../assets/cover.svg" width="1200" alt="Lino PPT · 可編輯的 PPTX 與離線互動網頁"></a>
 </p>
 
 <p align="center"><a href="../README.md">简体中文</a> · <strong>繁體中文</strong> · <a href="../i18n/README.en.md">English</a> · <a href="../i18n/README.ja.md">日本語</a></p>
 
 <p align="center">
-  <a href="https://slides.quizwink.com/?lang=zh-Hant"><strong>線上製作</strong></a>　·　<a href="https://slides.quizwink.com/?lang=zh-Hant#skill">安裝 Skill</a>　·　<a href="https://quizwink.com/?lang=zh-Hant">開源工具箱</a>
+  <a href="https://slides.quizwink.com/?lang=zh-Hant"><strong>線上製作</strong></a>　·　<a href="https://slides.quizwink.com/?lang=zh-Hant#skill">安裝 PPT 製作 Skill</a>　·　<a href="https://quizwink.com/?lang=zh-Hant">開源工具箱</a>
 </p>
 
-**Lino Slides** 能把同一份講稿做成兩種簡報。將 PPTX 交給同事，他們可以在 PowerPoint 裡繼續修改文字和圖表。帶著 HTML 進教室，即使沒有網路也能調整入射角、切換介質、現場答題。
+**Lino PPT** 能把同一份講稿做成兩種簡報。將 PPTX 交給同事，他們可以在 PowerPoint 裡繼續修改文字和圖表。帶著 HTML 進教室，即使沒有網路也能調整入射角、切換介質、現場答題。
 
 <h3 align="center"><img src="../assets/sponsors/rule-left.svg" width="58" alt="">&ensp;贊助商&ensp;<img src="../assets/sponsors/rule-right.svg" width="58" alt=""></h3>
 
@@ -29,9 +29,9 @@
 
 ## 01　製作第一份簡報
 
-開啟[首頁](https://slides.quizwink.com/?lang=zh-Hant)，選擇「本機排版」，貼上下方大綱，按「產生簡報」。無須登入或提供 API 金鑰。也可以直接匯入 Markdown、TXT、DOCX 段落或 Lino Slides 專案 JSON。匯入 DOCX 時只讀取文字並辨識部分標題樣式。
+開啟[首頁](https://slides.quizwink.com/?lang=zh-Hant)，選擇「本機排版」，貼上下方大綱，按「產生 PPT」。無須登入或提供 API 金鑰。也可以直接匯入 Markdown、TXT、DOCX 段落或 Lino PPT 專案 JSON。匯入 DOCX 時只讀取文字並辨識部分標題樣式。
 
-[![Lino Slides 首頁，可貼上講稿、匯入檔案或開啟範例](../assets/home.png)](https://slides.quizwink.com/?lang=zh-Hant)
+[![Lino PPT 首頁，可貼上講稿、匯入檔案或開啟範例](../assets/home.png)](https://slides.quizwink.com/?lang=zh-Hant)
 
 用 `#` 寫封面，`##` 新增一頁，`>` 寫演講備註。試試這三頁教材。
 
@@ -53,7 +53,7 @@
 
 回到編輯器，試試切換主題、將重點換成步驟，或上傳 PNG、JPEG 圖片。選取圖文頁就能替換圖片，定稿的頁面可以鎖定。
 
-![Lino Slides 編輯器，左側選頁，中央預覽和寫備註，右側修改版面和內文](../assets/editor.png)
+![Lino PPT 編輯器，左側選頁，中央預覽和寫備註，右側修改版面和內文](../assets/editor.png)
 
 <a name="export"></a>
 
@@ -80,7 +80,7 @@
 ### 安裝提示詞
 
 ```text
-請為目前的 AI 助手安裝 lino-slides Skill。
+請為目前的 AI 助手安裝 Lino PPT 技能（lino-slides）。
 https://github.com/taorobotics/lino-slides/tree/main/skills/lino-slides
 保留既有修改，按 SKILL.md 設定相依套件，用內建範例產生 PPTX 和互動網頁，驗證後告訴我結果。
 ```
@@ -88,7 +88,7 @@ https://github.com/taorobotics/lino-slides/tree/main/skills/lino-slides
 ### 試用提示詞
 
 ```text
-用 Lino Slides 為八年級學生製作 5 分鐘的「光的折射」簡報。
+用 Lino PPT 為八年級學生製作 5 分鐘的「光的折射」簡報。
 從一杯水裡的筷子講起，加入可切換水和玻璃的實驗，最後出一道選擇題。
 逐頁寫講稿，檢查版面，交付可編輯的 PPTX、離線互動 HTML 和專案 JSON。
 ```

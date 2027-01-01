@@ -1,4 +1,4 @@
-name: Test and publish Lino Slides
+name: Test and publish Lino PPT
 on:
   push:
     branches: [main]

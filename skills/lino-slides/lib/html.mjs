@@ -450,7 +450,7 @@ export function makeHtml(deck, options = {}) {
   return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
-<title>${escape(deck.title || 'Lino Slides')}</title><style>${styles}</style></head>
+<title>${escape(deck.title || 'Lino PPT')}</title><style>${styles}</style></head>
 <body class="${deck.theme==='ocean'?'ocean':'iris'}${preview?' embed':''}">
 <main><div id="film">${pages}</div></main>${preview?'':navigation(student,t)}
 <script>

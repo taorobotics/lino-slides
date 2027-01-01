@@ -1,14 +1,14 @@
 <p align="center">
-  <a href="https://slides.quizwink.com/"><img src="assets/cover.svg" width="1200" alt="Lino Slides · 可编辑的 PPTX 与离线互动网页"></a>
+  <a href="https://slides.quizwink.com/"><img src="assets/cover.svg" width="1200" alt="Lino PPT · 可编辑的 PPTX 与离线互动网页"></a>
 </p>
 
 <p align="center"><strong>简体中文</strong> · <a href="i18n/README.zh-Hant.md">繁體中文</a> · <a href="i18n/README.en.md">English</a> · <a href="i18n/README.ja.md">日本語</a></p>
 
 <p align="center">
-  <a href="https://slides.quizwink.com/"><strong>在线制作</strong></a>　·　<a href="https://slides.quizwink.com/#skill">安装 Skill</a>　·　<a href="https://quizwink.com/">开源工具箱</a>
+  <a href="https://slides.quizwink.com/"><strong>在线制作</strong></a>　·　<a href="https://slides.quizwink.com/#skill">安装 PPT 制作 Skill</a>　·　<a href="https://quizwink.com/">开源工具箱</a>
 </p>
 
-**Lino Slides** 能把一份讲稿做成两种演示。把 PPTX 发给同事，他们可以在 PowerPoint 里继续改字、调图表。把 HTML 带进教室，断网也能调节入射角、切换介质、现场答题。
+**Lino PPT** 可以把一份讲稿做成可编辑的 PPT 和离线互动网页。把 PPTX 发给同事，他们可以在 PowerPoint 里继续改字、调图表。把 HTML 带进教室，断网也能调节入射角、切换介质、现场答题。
 
 <h3 align="center"><img src="assets/sponsors/rule-left.svg" width="58" alt="">&ensp;赞助商&ensp;<img src="assets/sponsors/rule-right.svg" width="58" alt=""></h3>
 
@@ -19,7 +19,7 @@
 
 ### 目录
 
-[**01　做第一份演示**](#start)<br>
+[**01　做第一份 PPT**](#start)<br>
 [**02　选对导出格式**](#export)<br>
 [**03　交给 AI 助手制作**](#skill)<br>
 [**04　本地开发**](#develop)<br>
@@ -27,11 +27,11 @@
 
 <a name="start"></a>
 
-## 01　做第一份演示
+## 01　做第一份 PPT
 
-打开 [Lino Slides 首页](https://slides.quizwink.com/)，选择「本地排版」，粘贴下方大纲，点击「生成演示」。无需登录，也无需 API 密钥。也可以导入 Markdown、TXT、DOCX 或 Lino Slides 项目 JSON。导入 DOCX 时只读取文字并识别部分标题样式。
+打开 [Lino PPT 首页](https://slides.quizwink.com/)，选择「本地排版」，粘贴下方大纲，点击「生成 PPT」。无需登录，也无需 API 密钥。也可以导入 Markdown、TXT、DOCX 或 Lino PPT 项目 JSON。导入 DOCX 时只读取文字并识别部分标题样式。
 
-[![Lino Slides 首页，粘贴讲稿、导入文件或打开示例](assets/home.png)](https://slides.quizwink.com/)
+[![Lino PPT 首页，粘贴讲稿、导入文件或打开示例](assets/home.png)](https://slides.quizwink.com/)
 
 用 `#` 写封面，`##` 开新页，`>` 写演讲备注。试试这三页课件。
 
@@ -53,7 +53,7 @@
 
 回到编辑器，试试切换主题，把要点换成步骤，或上传一张 PNG、JPEG 图片。选中图文页可以替换图片，定稿的页面可以锁定。
 
-![Lino Slides 编辑器，左侧选页，中间预览和写备注，右侧改版式和正文](assets/editor.png)
+![Lino PPT 编辑器，左侧选页，中间预览和写备注，右侧改版式和正文](assets/editor.png)
 
 <a name="export"></a>
 
@@ -80,7 +80,7 @@
 ### 安装提示词
 
 ```text
-请为当前 AI 助手安装 lino-slides Skill。
+请为当前 AI 助手安装 Lino PPT 技能（lino-slides）。
 https://github.com/taorobotics/lino-slides/tree/main/skills/lino-slides
 保留已有修改，按 SKILL.md 配置依赖，用自带示例生成 PPTX 和互动网页，验证后告诉我结果。
 ```
@@ -88,7 +88,7 @@ https://github.com/taorobotics/lino-slides/tree/main/skills/lino-slides
 ### 试用提示词
 
 ```text
-用 Lino Slides 为八年级学生做一场 5 分钟的「光的折射」演示。
+用 Lino PPT 为八年级学生做一场 5 分钟的「光的折射」演示。
 从一杯水里的筷子讲起，加入可切换水和玻璃的实验，最后出一道选择题。
 逐页写讲稿，检查排版，交付可编辑 PPTX、离线互动 HTML 和项目 JSON。
 ```

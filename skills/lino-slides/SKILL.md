@@ -1,9 +1,9 @@
 ---
 name: lino-slides
-description: Turn source notes, articles, reports, lesson plans or a topic into editable PowerPoint (PPTX) and offline interactive HTML with speaker notes. 从讲稿、Markdown、产品介绍或教案生成 PPT、互动网页和可继续编辑的工程，支持定点重做页面和导出学生版。Use for presentation creation or revising a Lino Slides deck, not for faithful editing of existing binary .pptx files.
+description: Turn source notes, articles, reports, lesson plans or a topic into editable PowerPoint (PPTX) and offline interactive HTML with speaker notes. 从讲稿、Markdown、产品介绍或教案生成 PPT、互动网页和可继续编辑的工程，支持定点重做页面和导出学生版。Use for presentation creation or revising a Lino PPT deck, not for faithful editing of existing binary .pptx files.
 ---
 
-# Lino Slides
+# Lino PPT
 
 Use the current assistant to author slides in the user's language. The local renderer needs Node.js 20.19+ and npm, no model key. Resolve paths relative to this SKILL.md. If dependencies are absent, run `npm ci --ignore-scripts --no-audit --no-fund` in this skill directory. Keep source files and outputs in the user's workspace, never inside the installed skill. Use a fresh output directory whose parent exists.
 
